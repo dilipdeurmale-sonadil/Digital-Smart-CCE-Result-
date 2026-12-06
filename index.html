@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Digital Smart CCE Result (इयत्ता 1ली ते 8वी)</title>
+  <meta name="theme-color" content="#006994" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #1a6bb3;
+      --scert: #0095b6;
+      --scert-light: #e0f5fa;
+      --scert-shade: #b9e6f2;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 76px;
+      font-size: 14px;
+    }
+    /* Top App Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: linear-gradient(135deg, #0f4c81 0%, #0077a3 100%);
+      color: #fff;
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 3px 12px rgba(15, 76, 129, 0.25);
+    }
+    .topbar-left { display: flex; flex-direction: column; min-width: 0; }
+    .topbar-title { font-size: 15px; font-weight: 800; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-sub { font-size: 11px; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .class-select {
+      background: #fff; color: var(--primary); font-weight: 700;
+      border: none; border-radius: 8px; padding: 6px 8px; font-size: 13px;
+      font-family: inherit; cursor: pointer;
+    }
+    .btn-install {
+      background: var(--accent); color: #111; border: none; border-radius: 8px;
+      padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: none; align-items: center; gap: 4px;
+    }
+    .btn-install.show { display: inline-flex; }
+
+    /* Container & Views */
+    .container { max-width: 1020px; margin: 0 auto; padding: 12px; }
+    .view { display: none; animation: fadeIn 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--card); border-radius: var(--radius);
+      padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .card-title { font-size: 15px; font-weight: 700; color: var(--primary); margin: 0 0 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    @media (max-width: 600px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-box {
+      background: linear-gradient(135deg, #fff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0; border-left: 4px solid var(--scert);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .stat-val { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 500px) { .quick-grid { grid-template-columns: repeat(2, 1fr); } }
+    .quick-btn {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 12px 8px; text-align: center; cursor: pointer;
+      font-family: inherit; font-weight: 700; font-size: 13px; color: var(--primary);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      transition: all 0.15s;
+    }
+    .quick-btn:hover, .quick-btn:active { background: var(--scert-light); border-color: var(--scert); }
+    .quick-ico { font-size: 22px; }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: none; border-radius: 8px; padding: 8px 12px;
+      font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: opacity 0.15s;
+    }
+    .btn:active { opacity: 0.85; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-scert { background: var(--scert); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warn { background: var(--accent); color: #111; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-sm { padding: 5px 9px; font-size: 12px; }
+
+    input, select, textarea {
+      font-family: inherit; font-size: 13px; padding: 7px 9px;
+      border: 1.5px solid var(--border); border-radius: 8px; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--scert); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+    .field label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    .field input, .field select, .field textarea { width: 100%; }
+
+    /* Subtabs */
+    .subtabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+    .subtab {
+      background: #e2e8f0; color: #334155; border: none; border-radius: 20px;
+      padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+      white-space: nowrap; font-family: inherit;
+    }
+    .subtab.active { background: var(--primary); color: #fff; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 8px; border: 1px solid #cbd5e1; }
+    table.ui-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #fff; }
+    table.ui-table th, table.ui-table td { border: 1px solid #e2e8f0; padding: 6px 7px; text-align: center; }
+    table.ui-table th { background: #0f4c81; color: #fff; font-weight: 700; white-space: nowrap; }
+    table.ui-table tr:nth-child(even) { background: #f8fafc; }
+    table.ui-table td.left { text-align: left; }
+    .num-in { width: 52px; padding: 4px 5px; text-align: center; font-weight: 700; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: #fff; border-top: 1px solid #cbd5e1;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 4px 2px 6px 2px;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    .nav-item {
+      border: none; background: none; font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 4px 2px; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .nav-item .ico { font-size: 18px; }
+    .nav-item.active { color: var(--primary); }
+    .nav-item.active .ico { transform: scale(1.1); }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 200;
+      display: none; align-items: center; justify-content: center; padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 16px; width: 100%; max-width: 640px;
+      max-height: 90vh; overflow-y: auto; padding: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    .modal-head h3 { margin: 0; color: var(--primary); font-size: 16px; }
+
+    /* Credit Footer */
+    .credit-bar {
+      text-align: center; font-size: 11.5px; font-weight: 700; color: #0f4c81;
+      background: #e0f2fe; border: 1px solid #bae6fd; border-radius: 10px;
+      padding: 7px 10px; margin-top: 10px;
+    }
+
+    /* ==================== PRINT HUB STYLES ==================== */
+    .print-controls {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px solid #cbd5e1;
+      margin-bottom: 12px;
+    }
+    .print-stage-wrap {
+      overflow-x: auto; background: #cbd5e1; padding: 12px; border-radius: 10px;
+    }
+    #printArea {
+      margin: 0 auto;
+    }
+    .a4-page {
+      background: #fff; color: #000;
+      width: 210mm; min-height: 286mm;
+      padding: 9mm 10mm; margin: 0 auto 14px auto;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      position: relative;
+      page-break-after: always;
+      break-after: page;
+    }
+    .a4-page.landscape {
+      width: 297mm; min-height: 202mm;
+      padding: 7mm 8mm;
+    }
+    .a4-page:last-child { page-break-after: auto; break-after: auto; }
+    .print-credit {
+      margin-top: 8px; padding-top: 4px; border-top: 1px dashed #94a3b8;
+      text-align: center; font-size: 10px; font-weight: 700; color: #0f4c81;
+    }
+
+    /* SCERT Cyan/Blue Register Theme */
+    .scert-box {
+      border: 2.2px solid #0095b6; border-radius: 14px; padding: 10px 12px;
+      color: #006680;
+    }
+    .scert-title {
+      text-align: center; font-size: 18px; font-weight: 800; color: #0088a9;
+      margin: 0 0 8px 0;
+    }
+    .scert-table { width: 100%; border-collapse: collapse; font-size: 11px; color: #004e64; }
+    .scert-table th, .scert-table td {
+      border: 1.2px solid #0095b6; padding: 3px 4px; text-align: center;
+    }
+    .scert-table th { background: #e6f7fb; color: #006680; font-weight: 700; }
+    .scert-shade { background: #bce9f5 !important; }
+    .vert-th { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; padding: 4px 2px !important; font-size: 10px; max-height: 92px; }
+
+    /* Colorful Progress Card (Front & Back) */
+    .pc-frame {
+      border: 4px double #0f4c81; border-radius: 12px; padding: 10px 12px;
+      background: linear-gradient(180deg, #fffdf5 0%, #ffffff 18%, #f8fcff 100%);
+    }
+    .pc-banner {
+      background: linear-gradient(135deg, #0f4c81 0%, #0095b6 100%);
+      color: #fff; border-radius: 10px; padding: 10px; text-align: center;
+      border-bottom: 4px solid #f59e0b; margin-bottom: 10px;
+    }
+    .pc-banner h2 { margin: 2px 0; font-size: 17px; }
+    .pc-banner p { margin: 2px 0; font-size: 12px; opacity: 0.95; }
+    .pc-badge {
+      display: inline-block; background: #f59e0b; color: #111; font-weight: 800;
+      padding: 2px 12px; border-radius: 20px; font-size: 12px; margin-top: 4px;
+    }
+    .pc-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-bottom: 8px; }
+    .pc-table th, .pc-table td { border: 1px solid #0f4c81; padding: 4px 5px; text-align: center; }
+    .pc-table th { background: #e0f2fe; color: #0f4c81; font-weight: 700; }
+
+    /* Standard Register Table */
+    .reg-table { width: 100%; border-collapse: collapse; font-size: 10.5px; color: #000; }
+    .reg-table th, .reg-table td { border: 1px solid #334155; padding: 3px 4px; text-align: center; }
+    .reg-table th { background: #f1f5f9; font-weight: 700; }
+    .reg-table td.left { text-align: left; }
+
+    .sig-row { display: flex; justify-content: space-between; margin-top: 22px; font-size: 11.5px; font-weight: 700; padding: 0 12px; }
+    .aadhar-boxes { display: inline-flex; gap: 2px; vertical-align: middle; }
+    .aadhar-boxes span { display: inline-block; width: 17px; height: 20px; border: 1.2px solid #0095b6; text-align: center; line-height: 19px; font-weight: 700; font-size: 11px; }
+
+    /* Print Media Query */
+    @media print {
+      body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      .topbar, .bottom-nav, .no-print, .modal-bg { display: none !important; }
+      .container { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+      .view { display: none !important; }
+      #view-print { display: block !important; }
+      .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; }
+      .print-stage-wrap { background: #fff !important; padding: 0 !important; overflow: visible !important; }
+      .a4-page { box-shadow: none !important; margin: 0 !important; width: 100% !important; min-height: auto !important; padding: 5mm !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar no-print">
+    <div class="topbar-left">
+      <div class="topbar-title">Digital Smart CCE Result</div>
+      <div class="topbar-sub" id="topSchoolName">जिल्हा परिषद प्राथमिक शाळा ईळदा</div>
+    </div>
+    <div class="topbar-right">
+      <select id="globalClassSelect" class="class-select" onchange="changeClass(this.value)">
+        <option value="1">इयत्ता 1ली</option>
+        <option value="2">इयत्ता 2री</option>
+        <option value="3">इयत्ता 3री</option>
+        <option value="4">इयत्ता 4थी</option>
+        <option value="5">इयत्ता 5वी</option>
+        <option value="6">इयत्ता 6वी</option>
+        <option value="7">इयत्ता 7वी</option>
+        <option value="8">इयत्ता 8वी</option>
+      </select>
+      <button id="installBtn" class="btn-install" onclick="installPWA()">📲 इंस्टॉल</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <section id="view-home" class="view active">
+      <div class="stat-grid" id="homeStats"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>⚡ जलद विभाग (इयत्ता <span id="homeClassLbl">1ली</span>)</span>
+          <span style="font-size:12px;color:#0095b6;" id="homeRatioLbl">आकारिक 70 : संकलित 30</span>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-btn" onclick="switchTab('students')"><span class="quick-ico">👨‍🎓</span>विद्यार्थी माहिती</button>
+          <button class="quick-btn" onclick="switchTab('marks')"><span class="quick-ico">📝</span>गुण व उपस्थिती</button>
+          <button class="quick-btn" onclick="openReportDirect('progress')"><span class="quick-ico">🏆</span>प्रगती पत्रक</button>
+          <button class="quick-btn" onclick="openReportDirect('cce')"><span class="quick-ico">📘</span>मूल्यमापन नोंदवही</button>
+          <button class="quick-btn" onclick="openReportDirect('cumulative')"><span class="quick-ico">📑</span>संचयी नोंदवही (4 पान)</button>
+          <button class="quick-btn" onclick="openReportDirect('aarakhada')"><span class="quick-ico">📊</span>निकाल आराखडा</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📌 वर्गनिहाय पट गोषवारा (इयत्ता 1ली ते 8वी)</span>
+        </div>
+        <div class="table-wrap">
+          <table class="ui-table" id="allClassSummary"></table>
+        </div>
+      </div>
+
+      <div class="credit-bar">निर्मिती : श्री. डी. के. देऊरमले (स. शिक्षक) जिल्हा परिषद प्राथमिक शाळा ईळदा</div>
+    </section>
+
+    <!-- ==================== 2. STUDENTS VIEW ==================== -->
+    <section id="view-students" class="view">
+      <div class="card">
+        <div class="card-title">
+          <span>👨‍🎓 विद्यार्थी यादी (इयत्ता <span id="stuClassLbl">1ली</span>)</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="openStudentModal()">+ नवीन विद्यार्थी</button>
+            <button class="btn btn-outline btn-sm" onclick="openBulkAddModal()">⚡ जलद यादी जोडा</button>
+          </div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <input type="text" id="stuSearch" placeholder="🔍 विद्यार्थ्याचे नाव किंवा रजि. क्र. शोधा..." style="width:100%;" oninput="renderStudents()" />
+        </div>
+        <div class="table-wrap">
+          <table class="ui-table">
+            <thead>
+              <tr>
+                <th>ह.क्र.</th>
+                <th>रजि. क्र.</th>
+                <th>विद्यार्थ्याचे पूर्ण नाव</th>
+                <th>आईचे नाव</th>
+                <th>लिंग</th>
+                <th>जात</th>
+                <th>कृती</th>
+              </tr>
+            </thead>
+            <tbody id="stuTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="credit-bar">निर्मिती : श्री. डी. के. देऊरमले (स. शिक्षक) जिल्हा परिषद प्राथमिक शाळा ईळदा</div>
+    </section>
+
+    <!-- ==================== 3. MARKS & ATTENDANCE VIEW ==================== -->
+    <section id="view-marks" class="view">
+      <div class="subtabs">
+        <button class="subtab active" id="mtab-aakarik" onclick="setMarksSubtab('aakarik')">📝 आकारिक गुण</button>
+        <button class="subtab" id="mtab-sankalit" onclick="setMarksSubtab('sankalit')">✍️ संकलित गुण</button>
+        <button class="subtab" id="mtab-attendance" onclick="setMarksSubtab('attendance')">📅 उपस्थिती पत्रक</button>
+        <button class="subtab" id="mtab-nondi" onclick="setMarksSubtab('nondi')">📋 नोंदी व आरोग्य</button>
+        <button class="subtab" id="mtab-weight" onclick="setMarksSubtab('weight')">⚙️ भारांश एडिट करा</button>
+      </div>
+
+      <div id="marksPanel" class="card"></div>
+      <div class="credit-bar">निर्मिती : श्री. डी. के. देऊरमले (स. शिक्षक) जिल्हा परिषद प्राथमिक शाळा ईळदा</div>
+    </section>
+
+    <!-- ==================== 4. PRINT & PDF HUB VIEW ==================== -->
+    <section id="view-print" class="view">
+      <div class="card no-print">
+        <div class="card-title">
+          <span>🖨️ एकत्रित प्रिंट व PDF डाउनलोड केंद्र</span>
+          <span style="font-size:12px;color:#0095b6;">इयत्ता <span id="printClassLbl">1ली</span></span>
+        </div>
+
+        <div class="print-controls">
+          <div class="field" style="min-width:210px;flex:1;">
+            <label>अहवाल निवडा (8 प्रकार)</label>
+            <select id="repType" onchange="renderPrintPreview()">
+              <option value="progress">1. रंगीत प्रगती पत्रक (Front & Back)</option>
+              <option value="cce">2. सातत्यपूर्ण सर्वंकष मूल्यमापन नोंदवही (निळा नमुना)</option>
+              <option value="cumulative">3. संचयी नोंदवही (4 पाने - पान 98 ते 101)</option>
+              <option value="annual_form">4. सातत्यपूर्ण सर्वंकष मूल्यमापनाचे वार्षिक प्रपत्र (100 पैकी)</option>
+              <option value="aarakhada">5. निकाल पत्रक आराखडा (200 पैकी + गोषवारा)</option>
+              <option value="shreni_marathi">6. वार्षिक संपादणूक विषयवार श्रेणी दर्शक तक्ता</option>
+              <option value="shreni_english">7. Subject Wise Grades Table (English)</option>
+              <option value="pragat">8. प्रगत शैक्षणिक महाराष्ट्र (भाषा व गणित)</option>
+            </select>
+          </div>
+
+          <div class="field" id="repTermWrap" style="min-width:115px;">
+            <label>सत्र निवडा</label>
+            <select id="repTerm" onchange="renderPrintPreview()">
+              <option value="1">प्रथम सत्र</option>
+              <option value="2">द्वितीय सत्र</option>
+            </select>
+          </div>
+
+          <div class="field" id="repScopeWrap" style="min-width:140px;">
+            <label>प्रिंट प्रकार</label>
+            <select id="repScope" onchange="renderPrintPreview()">
+              <option value="single">एक विद्यार्थी</option>
+              <option value="all">सर्व विद्यार्थी एकत्रित</option>
+            </select>
+          </div>
+
+          <div class="field" id="repStudentWrap" style="min-width:180px;flex:1;">
+            <label>विद्यार्थी निवडा</label>
+            <select id="repStudent" onchange="renderPrintPreview()"></select>
+          </div>
+
+          <div class="field" id="repSideWrap" style="min-width:130px;">
+            <label>प्रगती पत्रक बाजू</label>
+            <select id="repSide" onchange="renderPrintPreview()">
+              <option value="both">Front + Back दोन्ही</option>
+              <option value="front">फक्त Front बाजू</option>
+              <option value="back">फक्त Back बाजू</option>
+            </select>
+          </div>
+
+          <div class="field" style="min-width:125px;">
+            <label>कागद आकार (A4)</label>
+            <select id="repOrient" onchange="renderPrintPreview()">
+              <option value="portrait">A4 उभे (Portrait)</option>
+              <option value="landscape">A4 आडवे (Landscape)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="doPrint()">🖨️ प्रिंट करा (A4)</button>
+          <button class="btn btn-scert" onclick="doDownloadPDF()">⬇️ PDF डाउनलोड करा</button>
+        </div>
+      </div>
+
+      <div class="print-stage-wrap">
+        <div id="printArea"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SETTINGS VIEW ==================== -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <div class="card-title">🏫 शाळा व शैक्षणिक वर्ष माहिती</div>
+        <div class="form-grid">
+          <div class="field"><label>शाळेचे नाव</label><input id="setSchool" /></div>
+          <div class="field"><label>केंद्र / तालुका / जिल्हा</label><input id="setPlace" /></div>
+          <div class="field"><label>शैक्षणिक वर्ष (इंग्रजी अंक)</label><input id="setYear" /></div>
+          <div class="field"><label>तुकडी</label><input id="setDiv" /></div>
+          <div class="field"><label>वर्गशिक्षकाचे नाव</label><input id="setTeacher" /></div>
+          <div class="field"><label>मुख्याध्यापकाचे नाव</label><input id="setHM" /></div>
+          <div class="field"><label>माध्यम</label><input id="setMedium" /></div>
+          <div class="field"><label>उन्हाळा सुट्टी दिनांक</label><input id="setVac" /></div>
+          <div class="field"><label>शाळा सुरू होण्याचा दिनांक</label><input id="setReopen" /></div>
+        </div>
+        <div style="margin-top:10px;">
+          <button class="btn btn-success" onclick="saveSchoolSettings()">💾 माहिती जतन करा</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">💾 डेटा बॅकअप व रिस्टोअर (JSON)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="exportBackup()">⬇️ बॅकअप डाउनलोड (JSON)</button>
+          <label class="btn btn-outline" style="cursor:pointer;">
+            ⬆️ बॅकअप रिस्टोअर करा
+            <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+          </label>
+          <button class="btn btn-danger" onclick="resetAllData()">🔄 मूळ डेटा रिसेट करा</button>
+        </div>
+      </div>
+
+      <div class="credit-bar">निर्मिती : श्री. डी. के. देऊरमले (स. शिक्षक) जिल्हा परिषद प्राथमिक शाळा ईळदा</div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav no-print">
+    <button class="nav-item active" id="nav-home" onclick="switchTab('home')"><span class="ico">🏠</span><span>मुख्य</span></button>
+    <button class="nav-item" id="nav-students" onclick="switchTab('students')"><span class="ico">👨‍🎓</span><span>विद्यार्थी</span></button>
+    <button class="nav-item" id="nav-marks" onclick="switchTab('marks')"><span class="ico">📝</span><span>गुण नोंदणी</span></button>
+    <button class="nav-item" id="nav-print" onclick="switchTab('print')"><span class="ico">🖨️</span><span>प्रिंट केंद्र</span></button>
+    <button class="nav-item" id="nav-settings" onclick="switchTab('settings')"><span class="ico">⚙️</span><span>सेटिंग्ज</span></button>
+  </nav>
+
+  <!-- STUDENT ADD/EDIT MODAL -->
+  <div class="modal-bg" id="stuModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="stuModalTitle">नवीन विद्यार्थी जोडा</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('stuModal')">✕</button>
+      </div>
+      <input type="hidden" id="mStuId" />
+      <div class="form-grid">
+        <div class="field"><label>हजेरी / परीक्षा क्र.</label><input type="number" id="mRoll" /></div>
+        <div class="field"><label>रजि. क्र. (दा.खा.नं.)</label><input id="mReg" /></div>
+        <div class="field" style="grid-column:1/-1;"><label>विद्यार्थ्याचे पूर्ण नाव</label><input id="mName" /></div>
+        <div class="field"><label>लिंग</label>
+          <select id="mGender"><option value="मुलगा">मुलगा</option><option value="मुलगी">मुलगी</option></select>
+        </div>
+        <div class="field"><label>जन्म दिनांक</label><input type="date" id="mDob" /></div>
+        <div class="field"><label>आईचे नाव</label><input id="mMother" /></div>
+        <div class="field"><label>वडिलांचे / पालकाचे नाव</label><input id="mFather" /></div>
+        <div class="field"><label>जात</label><input id="mCaste" /></div>
+        <div class="field"><label>संवर्ग (Category)</label><input id="mCat" placeholder="उदा. ST / OBC / OPEN" /></div>
+        <div class="field"><label>धर्म</label><input id="mRel" value="हिंदू" /></div>
+        <div class="field"><label>मोबाईल नंबर</label><input id="mPhone" /></div>
+        <div class="field"><label>आधार क्र. (12 अंकी)</label><input id="mAadhar" maxlength="12" /></div>
+        <div class="field"><label>प्रवेश दिनांक</label><input type="date" id="mAdmDate" /></div>
+        <div class="field" style="grid-column:1/-1;"><label>पत्ता</label><input id="mAddr" value="ईळदा ता. अर्जुनी मोर. जि. गोंदिया" /></div>
+      </div>
+      <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn btn-outline" onclick="closeModal('stuModal')">रद्द करा</button>
+        <button class="btn btn-primary" onclick="saveStudent()">💾 जतन करा</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BULK ADD MODAL -->
+  <div class="modal-bg" id="bulkModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>⚡ जलद विद्यार्थी यादी जोडा</h3>
+        <button class="btn btn-sm btn-outline" onclick="closeModal('bulkModal')">✕</button>
+      </div>
+      <p style="font-size:12px;color:#475569;margin-top:0;">प्रत्येक ओळीवर एका विद्यार्थ्याचे नाव लिहा (पर्यायी फॉरमॅट: <code>नाव, आईचे नाव, रजि.क्र., मुलगा/मुलगी</code>)</p>
+      <textarea id="bulkText" rows="7" style="width:100%;" placeholder="उदा.&#10;आरव राजेश पाटील, सुनीता, 1101, मुलगा&#10;सई महेश देशमुख, कविता, 1102, मुलगी"></textarea>
+      <div style="margin-top:12px;display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn btn-outline" onclick="closeModal('bulkModal')">रद्द करा</button>
+        <button class="btn btn-success" onclick="saveBulkStudents()">➕ सर्व विद्यार्थी जोडा</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CREDIT_TEXT = "निर्मिती : श्री. डी. के. देऊरमले (स. शिक्षक) जिल्हा परिषद प्राथमिक शाळा ईळदा";
+    const STORAGE_KEY = "digital_class_pro_v3_data";
+    const MONTHS = ["जून","जुलै","ऑगस्ट","सप्टेंबर","ऑक्टोबर","नोव्हेंबर","डिसेंबर","जानेवारी","फेब्रुवारी","मार्च","एप्रिल","मे"];
+    const DEFAULT_WORK_DAYS = [12,23,24,21,20,18,24,21,17,23,24,10];
+    const CLASS_LABELS = {1:"1ली",2:"2री",3:"3री",4:"4थी",5:"5वी",6:"6वी",7:"7वी",8:"8वी"};
+
+    const NONDI_LIST = {"vp_m": ["शालेय शिस्त आत्मसात करतो", "दररोज शाळेत उपस्थित राहतो", "वेळेवर अभ्यास पूर्ण करतो", "गृहपाठ वेळेत पूर्ण करतो", "स्वाध्यायपुस्तिका स्वत: पूर्ण करतो", "वाचन स्पष्ट व शुद्ध करतो", "कविता पाठांतर करतो, सुरात गातो", "इंग्रजी शब्दाचा उच्चार शुद्ध करतो", "ऐतिहासिक माहिती मिळवतो", "चित्रकलेत विशेष प्रगती आहे", "दैनंदीन व्यवहारात ज्ञानाचा उपयोग करतो", "गणितातील क्रिया अचूक करतो", "शिक्षकाविषयी आदर बाळगतो", "शालेय उपक्रमात सहभाग घेतो", "सांस्कृतिक कार्यक्रमात सहभाग घेतो", "प्रयोगाचे निरीक्षण लक्षपूर्वक करतो", "खेळ उत्तम प्रकारे खेळतो", "विविध खेळ प्रकारात भाग घेतो", "समानार्थी शब्दांचा संग्रह करतो", "दिलेले काम वेळेवर पूर्ण करतो", "प्रयोगाची मांडणी अचूक करतो", "चित्रे छान काढतो व रंगवतो", "उपक्रमामध्ये उत्स्फूर्तपणे सहभाग घेतो", "प्रयोगवहीत आकृत्या छान काढतो", "दिलेला अभ्यास वेळेत पूर्ण करतो", "स्वाध्याय स्वत: समजून सोडवितो", "शाळेत नियमित उपस्थित राहतो", "वाचन स्पष्ट उच्चारात करतो", "शब्दांचे वाचन स्पष्ट करतो", "संभाषणात हिंदी भाषेचा वापर करतो", "कोणत्याही खेळात उस्फूर्तपणे भाग घेतो", "वाचन स्पष्ट व अचूक करतो", "चित्राचे निरीक्षण करतो व वर्णन सांगतो", "नियमित शुद्धलेखन करतो", "स्वाध्याय वेळेवर पूर्ण करतो", "कार्यानुभवातील वस्तू बनवितो", "तोंडी प्रश्नांची उत्तरे सांगतो", "गणितातील उदाहरणे अचूक सोडवितो", "प्रयोगाची मांडणी व्यवस्थित करतो", "सुविचार व बोधकथा संग्रह करतो", "हिंदीतून पत्र लिहितो", "परिपाठात सहभाग घेतो", "इंग्रजी शब्दांचा उच्चार स्पष्ट करतो", "क्रीडा स्पर्धेत सहभाग घेतो", "मुहावर्‍याचा वाक्यात उपयोग करतो"], "vp_f": ["शालेय शिस्त आत्मसात करते", "दररोज शाळेत उपस्थित राहते", "वेळेवर अभ्यास पूर्ण करते", "गृहपाठ वेळेत पूर्ण करते", "स्वाध्यायपुस्तिका स्वत: पूर्ण करते", "वाचन स्पष्ट व शुद्ध करते", "कविता पाठांतर करते, सुरात गाते", "इंग्रजी शब्दाचा उच्चार शुद्ध करते", "ऐतिहासिक माहिती मिळविते", "चित्रकलेत विशेष प्रगती आहे.", "दैनंदीन व्यवहारात ज्ञानाचा उपयोग करते", "गणितातील क्रिया अचूक करते", "शिक्षकाविषयी आदर बाळगते", "शालेय उपक्रमात सहभाग घेते", "सांस्कृतिक कार्यक्रमात सहभाग घेते", "प्रयोगाचे निरीक्षण लक्षपूर्वक करते", "खेळ उत्तम प्रकारे खेळते", "विविध खेळ प्रकारात भाग घेते", "समानार्थी शब्दांचा संग्रह करते", "दिलेले काम वेळेवर पूर्ण करते", "प्रयोगाची मांडणी अचूक करते", "चित्रे छान काढते व रंगवते", "उपक्रमामध्ये उत्स्फूर्तपणे सहभाग घेते", "प्रयोगवहीत आकृत्या छान काढते", "दिलेला अभ्यास वेळेत पूर्ण करते", "स्वाध्याय स्वत: समजून सोडविते", "शाळेत नियमित उपस्थित राहते", "वाचन स्पष्ट उच्चारात करते", "शब्दांचे वाचन स्पष्ट करते", "संभाषणात हिंदी भाषेचा वापर करते", "कोणत्याही खेळात उस्फूर्तपणे भाग घेते", "वाचन स्पष्ट व अचूक करते", "चित्राचे निरीक्षण करते व वर्णन सांगते", "नियमित शुद्धलेखन करते", "स्वाध्याय वेळेवर पूर्ण करते", "कार्यानुभवातील वस्तू बनविते", "तोंडी प्रश्नांची उत्तरे सांगते", "गणितातील उदाहरणे अचूक सोडविते", "प्रयोगाची मांडणी व्यवस्थित करते", "सुविचार व बोधकथा संग्रह करते", "हिंदीतून पत्र लिहिते", "परिपाठात सहभाग घेते", "इंग्रजी शब्दांचा उच्चार स्पष्ट करते", "क्रीडा स्पर्धेत सहभाग घेते", "मुहावर्‍याचा वाक्यात उपयोग करते"], "ac_m": ["चित्रे काढतो", "गोष्ट सांगतो", "गाणी -कविता म्हणतो", "नृत्य,अभिनय ,नाटयीकरण करतो", "खेळात सहभागी होतो", "अवांतर वाचन करणे", "गणिती आकडेमोड करतो", "कार्यानुभवातील वस्तु बनवितो", "स्पर्धा परीक्षामध्ये सहभागी होतो", "कथा,कविता,संवाद लेखन करतो", "इतर पुस्‍तकाचे वाचन करतो", "कथा, कवितेचे लेखन करतो", "खेळणे", "पोहणे", "सायकल खेळणे", "चित्रे काढणे", "योग्‍य चालीत गाणे म्‍हणतो", "संग्रह करणे", "उपक्रम तयार करणे", "प्रतिकृती बनवणे", "प्रयोग करणे", "कार्यानुभवातील वस्तू तयार करणे", "खो खो खेळणे", "क्रिकेट खेळणे", "संगणक हाताळणे", "गोष्टी ऐकणे", "गोष्टी वाचणे", "वाचन करणे", "रांगोळी काढणे", "प्रवास करणे", "नक्षिकाम करणे", "व्यायाम करणे", "संगणकावर खेळ खेळणे", "नृत्य करणे", "संगीत ऐकणे"], "ac_f": ["चित्रे काढते", "गोष्ट सांगते", "गाणी -कविता म्हणते", "नृत्य,अभिनय ,नाटयीकरण करते", "खेळात सहभागी होते", "अवांतर वाचन करणे", "गणिती आकडेमोड करते", "कार्यानुभवातील वस्तु बनविते", "स्पर्धा परीक्षामध्ये सहभागी होते", "कथा,कविता,संवाद लेखन करते", "इतर पुस्‍तकाचे वाचन करते", "कथा, कवितेचे लेखन करते", "खेळणे", "पोहणे", "सायकल खेळणे", "चित्रे काढणे", "गीत गायन", "संग्रह करणे", "उपक्रम तयार करणे", "प्रतिकृती बनवणे", "प्रयोग करणे", "कार्यानुभवातील वस्तू तयार करणे", "खो खो खेळणे", "क्रिकेट खेळणे", "संगणक हाताळणे", "गोष्टी ऐकणे", "गोष्टी वाचणे", "वाचन करणे", "सुंदर रांगोळी काढणे", "प्रवास करणे", "नक्षिकाम करणे", "व्यायाम करणे", "संगणकावर खेळ खेळणे", "नृत्य करणे", "संगीत ऐकणे"], "sa": ["वाचन,लेखनाकडे लक्ष द्यावे", "अभ्यासात सातत्य असावे", "अवांतर वाचन करावे", "शब्दांचे पाठांतर करावे", "शब्दसंग्रह करावा", "बेरजेत हातच्याकडे लक्ष द्यावे", "नियमित शुद्धलेखन लिहावे", "गुणाकारात मांडणी योग्य करावी", "खेळात सहभागी व्हावे", "संवाद कौशल्य वाढवावे", "परिपाठात सहभाग घ्यावा", "विज्ञानाचे प्रयोग करून पहावे", "हिंदी भाषेचा उपयोग करावे", "शालेय उपक्रमात सहभाग घ्यावा", "गटचर्चेत सहभाग घ्यावा", "चित्रकलेचा छंद जोपासावा", "वर्तमानपत्राचे नियमित वाचन करावे", "संगणकाचा वापर करावा", "प्रयोगामध्ये कृतीशील सहभाग असावा", "गणित विषयाकडे लक्ष द्यावे", "गटकार्यात सहभाग वाढवावे", "गणितीक्रियाकडे लक्ष द्यावे", "हस्ताक्षरात सुधारणा करावी", "विज्ञान प्रयोगात सहभाग असावा", "इंग्रजी वाचन व लेखन सुधारावे", "इंग्रजी शब्दाचे पाठांतर करावे", "इंग्रजी शब्दांचे संग्रह व पाठांतर करावे", "इंग्रजी वाचन व लेखन सराव करावा", "शैक्षणिक चित्राचा संग्रह करावा", "शुद्धलेखनामध्ये प्रगती करावे", "शालेय परिपाठात सहभाग असावा", "उपक्रमामध्ये  सहभाग असावा", "लेखनातील चुका टाळाव्या", "नकाशा वाचनाचा सराव करावा", "उदाहरणे सोडविण्याचा सराव करावा", "नियमित अभ्यासाची सवय लावावी", "नियमित उपस्थित राहावे", "जोडाक्षर वाचनाचा सराव करावा", "वाचन व लेखनात सुधारणा करावी", "अवांतर पुस्तकाचे वाचन करावे", "प्रकल्प वेळेवर पूर्ण करावे", "अक्षर सुधारणे आवश्यक", "भाषा विषयात प्रगती करावी", "अक्षर वळणदार काढावे", "गणित सूत्राचे पाठांतर करावे"]};
+
+    const ALL_SUBJECTS = [
+      { id:'marathi', name:'प्रथम भाषा (मराठी)', short:'मराठी', eng:'Marathi', type:'core' },
+      { id:'hindi', name:'द्वितीय भाषा (हिंदी)', short:'हिंदी', eng:'Hindi', type:'core' },
+      { id:'english', name:'तृतीय भाषा (इंग्रजी)', short:'इंग्रजी', eng:'English', type:'core' },
+      { id:'maths', name:'गणित', short:'गणित', eng:'Maths', type:'core' },
+      { id:'evs', name:'सा. विज्ञान / परिसर अ.', short:'परिसर अ.', eng:'G.Sc.', type:'core' },
+      { id:'ss', name:'सामाजिक शास्त्रे', short:'सा. शास्त्रे', eng:'S.Sc.', type:'core' },
+      { id:'art', name:'कला', short:'कला', eng:'Arts', type:'act' },
+      { id:'we', name:'कार्यानुभव', short:'कार्यानुभव', eng:'E.Exp.', type:'act' },
+      { id:'pe', name:'शा. शिक्षण व आरोग्य', short:'शा. शिक्षण', eng:'Phy.Edn.', type:'act' }
+    ];
+
+    const AAKARIK_TOOLS = [
+      { id:'obs', label:'दैनंदिन निरीक्षण' },
+      { id:'oral', label:'तोंडीकाम' },
+      { id:'prac', label:'प्रात्यक्षिक/प्रयोग' },
+      { id:'act', label:'उपक्रम/कृती' },
+      { id:'proj', label:'प्रकल्प' },
+      { id:'test', label:'चाचणी (लेखी)' },
+      { id:'hw', label:'स्वाध्याय/वर्गकार्य' },
+      { id:'other', label:'इतर' }
+    ];
+    const SANKALIT_TOOLS = [
+      { id:'oral', label:'तोंडी' },
+      { id:'prac', label:'प्रात्य.' },
+      { id:'written', label:'लेखी' }
+    ];
+
+    function getActiveSubjects(cls) {
+      cls = Number(cls);
+      if (cls <= 2) return ['marathi','english','maths','art','we','pe'];
+      if (cls <= 4) return ['marathi','english','maths','evs','art','we','pe'];
+      return ['marathi','hindi','english','maths','evs','ss','art','we','pe'];
+    }
+
+    function getDefaultWeightage(cls) {
+      cls = Number(cls);
+      if (cls <= 2) {
+        return {
+          core: { aakarik: { obs:0, oral:15, prac:10, act:10, proj:0, test:15, hw:20, other:0 }, sankalit: { oral:10, prac:0, written:20 } },
+          act:  { aakarik: { obs:20, oral:0, prac:50, act:30, proj:0, test:0, hw:0, other:0 }, sankalit: { oral:0, prac:0, written:0 } }
+        };
+      } else if (cls <= 4) {
+        return {
+          core: { aakarik: { obs:0, oral:10, prac:10, act:10, proj:5, test:15, hw:10, other:0 }, sankalit: { oral:10, prac:0, written:30 } },
+          act:  { aakarik: { obs:20, oral:0, prac:50, act:30, proj:0, test:0, hw:0, other:0 }, sankalit: { oral:0, prac:0, written:0 } }
+        };
+      } else if (cls <= 6) {
+        return {
+          core: { aakarik: { obs:5, oral:5, prac:10, act:5, proj:5, test:15, hw:5, other:0 }, sankalit: { oral:5, prac:5, written:40 } },
+          act:  { aakarik: { obs:20, oral:0, prac:50, act:30, proj:0, test:0, hw:0, other:0 }, sankalit: { oral:0, prac:0, written:0 } }
+        };
+      } else {
+        return {
+          core: { aakarik: { obs:5, oral:5, prac:5, act:5, proj:0, test:15, hw:5, other:0 }, sankalit: { oral:5, prac:5, written:50 } },
+          act:  { aakarik: { obs:20, oral:0, prac:50, act:30, proj:0, test:0, hw:0, other:0 }, sankalit: { oral:0, prac:0, written:0 } }
+        };
+      }
+    }
+
+    // Preloaded 57 students from uploaded register photos
+    const PRELOAD_STUDENTS = {
+      1: [
+        [1,"1083","तिर्थ सुधाकर मडावी","वृंदा","मुलगा",""],
+        [2,"1084","भाविक मुकेश बागडेरिया","मैना","मुलगा",""],
+        [3,"1085","कृतिका माणीक लांजेवार","प्रियंका","मुलगी",""],
+        [4,"1086","रिया हिवराज ताराम","प्रियंका","मुलगी",""],
+        [5,"1087","अर्नव मोरेश्वर कुंभरे","प्रियंका","मुलगा",""],
+        [6,"1088","हर्ष मंगेश कुंभरे","सुरविंद","मुलगा",""],
+        [7,"1089","क्रिसभ रामकृष्ण मोत्याकुवर","जयश्री","मुलगा",""],
+        [8,"1090","गितांजली सुरेश बबर","विमल","मुलगी",""],
+        [9,"1091","देवेश योगेश राऊत","शेवंतीन","मुलगा",""],
+        [10,"1092","मान्सी मारोती लांजेवार","आश्विनी","मुलगी",""],
+        [11,"1093","मानवी सदाशीव बागडेरिया","अर्चना","मुलगी",""],
+        [12,"1094","रितिक राधेशाम ताराम","अगेशा","मुलगा",""],
+        [13,"1095","भावना भगवानशहा आचला","","मुलगी",""]
+      ],
+      2: [
+        [1,"1064","सुशांत गुरुदास दुधकवर","तिजन","मुलगा",""],
+        [2,"1065","सुशील जगतराम बागडेरिया","संगीता","मुलगा",""],
+        [3,"1066","प्रमित इंद्रजीत बागडेरिया","उत्तेश्वरी","मुलगा",""],
+        [4,"1067","दर्शक दिपक चौरबंबार","सत्यवती","मुलगा",""],
+        [5,"1068","विहांत कैलास सलामे","रूपा","मुलगा",""],
+        [6,"1069","कनक महेंद्र नैताम","डोमेश्वरी","मुलगी",""],
+        [7,"1070","तनुष सुरेश बबर","विमल","मुलगा",""],
+        [8,"1071","कोमल दुर्जन कुवर","कुंदा","मुलगा",""],
+        [9,"1072","रिशब दिनेश मडावी","लता","मुलगा",""],
+        [10,"1073","कार्तिक हिवराज बागडेरिया","महेश्वरी","मुलगा",""],
+        [11,"1074","वंश हिरालाल कोल्हे","अनुसया","मुलगा",""],
+        [12,"1075","कोया चेतन ताराम","सुरेखा","मुलगी",""],
+        [13,"1076","श्रृष्टी वासुदेव कोल्हे","गणेश्वरी","मुलगी",""],
+        [14,"1077","आरोही दिनेश वडे","माधुरी","मुलगी",""],
+        [15,"1078","विनय कुमारसाय नरेटी","आशीका","मुलगा",""],
+        [16,"1079","अनुज मनोज उईके","शामकला","मुलगा",""],
+        [17,"1080","अर्चित दिपक तेंभुर्णे","रोहिणी","मुलगा",""],
+        [18,"1081","अवनी दिपचंद चौरबंबार","पूजा","मुलगी",""]
+      ],
+      3: [
+        [1,"1047","प्रिंस मारोती लांजेवार","आश्विनी","मुलगा",""],
+        [2,"1048","जयदिप मधुकर मडावी","शालीनी","मुलगा",""],
+        [3,"1049","नमन गोपीचंद नेवरा","नेहा","मुलगा",""],
+        [4,"1050","दिप्ती उमराव जाता","इंद्रकली","मुलगी",""],
+        [5,"1051","टिंकल फुगनूराम जाता","यमुना","मुलगी",""],
+        [6,"1052","विव्हान श्याम कुंभरे","दुर्गा","मुलगा",""],
+        [7,"1053","भूषण अनिल सोनवाने","सीमा","मुलगा",""],
+        [8,"1054","धानी लोकेश्वर मोत्याकुवर","हेमलता","मुलगी",""],
+        [9,"1055","कावेरी रामरतन मोत्याकुवर","रजनी","मुलगी",""],
+        [10,"1056","रीतीक नवलदास कोल्हे","कमलेश्वरी","मुलगा",""],
+        [11,"1058","पुरब योगेश कुवर","दुखीया","मुलगा",""],
+        [12,"1060","रणवीर कुश सोनवाने","मिरा","मुलगा",""],
+        [13,"1061","रिशब कैलास तुलावी","सुषमा","मुलगा",""],
+        [14,"1062","प्रशांत अजय मोत्याकुवर","रंगीला","मुलगा",""],
+        [15,"1063","नताशा नितेश उईके","शारदा","मुलगी",""],
+        [16,"1082","हिमांशी विजय मडावी","अंजुरा","मुलगी",""]
+      ],
+      4: [
+        [1,"1035","भावेश चरणदास कोल्हे","पंचकली","मुलगा","कवर"],
+        [2,"1036","भूपेंद्र योगेश राऊत","सेवंतीन","मुलगा","गोवारी"],
+        [3,"1037","धानी अशोक पंधरे","कौशल्या","मुलगी","गोंड"],
+        [4,"1038","जयंत महेश मडावी","प्रतिमा","मुलगा","गोंड"],
+        [5,"1039","काव्या गुरुदास दुधकवर","तीजन","मुलगी","कवर"],
+        [6,"1040","रिषी राजेश दुधनाग","जिजाबाई","मुलगा","कवर"],
+        [7,"1041","तृप्ती अमरदास बागडेरिया","रजवंती","मुलगी","कवर"],
+        [8,"1043","जोया दिनेश वडे","माधुरी","मुलगी","गोंड"],
+        [9,"1045","दिव्या कमलेश करहीबाग","रामती","मुलगी","कवर"],
+        [10,"1046","अरमान सतरोहन भोयर","अनिता","मुलगा","धोबी"]
+      ]
+    };
+
+    function createEmptyMarks(cls, seed) {
+      const w = getDefaultWeightage(cls);
+      const actSubs = getActiveSubjects(cls);
+      const mk = { 1: {}, 2: {} };
+      [1, 2].forEach(term => {
+        actSubs.forEach((sid, idx) => {
+          const sub = ALL_SUBJECTS.find(s => s.id === sid);
+          const cfg = sub.type === 'act' ? w.act : w.core;
+          const factor = 0.72 + (((seed * 7 + idx * 5 + term * 3) % 21) / 100);
+          const a = {};
+          AAKARIK_TOOLS.forEach(t => {
+            const max = cfg.aakarik[t.id] || 0;
+            a[t.id] = max > 0 ? Math.min(max, Math.max(1, Math.round(max * factor))) : 0;
+          });
+          const s = {};
+          SANKALIT_TOOLS.forEach(t => {
+            const max = cfg.sankalit[t.id] || 0;
+            s[t.id] = max > 0 ? Math.min(max, Math.max(1, Math.round(max * factor))) : 0;
+          });
+          mk[term][sid] = { a, s };
+        });
+      });
+      return mk;
+    }
+
+    function createStudentObj(cls, roll, reg, name, mother, gender, caste, seed) {
+      const isF = gender === 'मुलगी';
+      const parts = name.trim().split(/\s+/);
+      const father = parts.length >= 2 ? parts.slice(1).join(' ') : '';
+      return {
+        id: 'stu_' + cls + '_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+        roll: Number(roll), reg: String(reg || ''), name: name.trim(),
+        mother: mother || '', father: father, gender: gender || 'मुलगा',
+        caste: caste || '', category: '', religion: 'हिंदू', dob: '',
+        phone: '', aadhar: '', admDate: '', addr: 'ईळदा ता. अर्जुनी मोर. जि. गोंदिया',
+        att: DEFAULT_WORK_DAYS.map((d, i) => Math.max(0, d - ((seed + i) % 3 === 0 ? 1 : 0))),
+        health: { w1: 16 + cls * 2, h1: 102 + cls * 6, w2: 17 + cls * 2, h2: 105 + cls * 6, remark: 'उत्तम' },
+        nondi: {
+          vp1: (isF ? NONDI_LIST.vp_f : NONDI_LIST.vp_m)[seed % NONDI_LIST.vp_m.length] || 'दररोज शाळेत उपस्थित राहतो',
+          ac1: (isF ? NONDI_LIST.ac_f : NONDI_LIST.ac_m)[seed % NONDI_LIST.ac_m.length] || 'चित्रे काढणे',
+          sa1: NONDI_LIST.sa[seed % NONDI_LIST.sa.length] || 'अभ्यासात सातत्य असावे',
+          vp2: (isF ? NONDI_LIST.vp_f : NONDI_LIST.vp_m)[(seed + 3) % NONDI_LIST.vp_m.length] || 'वेळेवर अभ्यास पूर्ण करतो',
+          ac2: (isF ? NONDI_LIST.ac_f : NONDI_LIST.ac_m)[(seed + 2) % NONDI_LIST.ac_m.length] || 'खेळात सहभागी होतो',
+          sa2: NONDI_LIST.sa[(seed + 4) % NONDI_LIST.sa.length] || 'अवांतर वाचन करावे',
+          pers1: 'शिस्तप्रिय, सहकार्यशील व प्रामाणिक',
+          pers2: 'नेतृत्वगुण, स्वच्छता व वक्तशीरपणा'
+        },
+        marks: createEmptyMarks(cls, seed)
+      };
+    }
+
+    function buildInitialData() {
+      const classes = {};
+      for (let c = 1; c <= 8; c++) {
+        const list = (PRELOAD_STUDENTS[c] || []).map((row, idx) =>
+          createStudentObj(c, row[0], row[1], row[2], row[3], row[4], row[5], idx + c * 3)
+        );
+        classes[c] = {
+          workDays: [...DEFAULT_WORK_DAYS],
+          weightage: getDefaultWeightage(c),
+          students: list
+        };
+      }
+      return {
+        currentClass: 1,
+        school: {
+          name: 'जिल्हा परिषद प्राथमिक शाळा ईळदा',
+          place: 'केंद्र: परसटोला, ता. अर्जुनी मोर., जि. गोंदिया',
+          year: '2025-26',
+          div: 'अ',
+          teacher: 'श्री. डी. के. देऊरमले',
+          hm: 'श्री. रुपेश डी. सोनकुसरे',
+          medium: 'मराठी',
+          vac: '02/05/2026 ते 14/06/2026',
+          reopen: '15/06/2026'
+        },
+        classes
+      };
+    }
+
+    let appData = null;
+    let marksSubtab = 'aakarik';
+    let marksTerm = 1;
+    let marksSubject = 'marathi';
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          appData = JSON.parse(raw);
+          if (!appData || !appData.classes) appData = buildInitialData();
+        } else {
+          appData = buildInitialData();
+          saveData();
+        }
+      } catch (e) {
+        appData = buildInitialData();
+      }
+    }
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    // Grade Calculations (English numerals)
+    function getGradeMR(pct) {
+      if (pct >= 91) return 'अ-1';
+      if (pct >= 81) return 'अ-2';
+      if (pct >= 71) return 'ब-1';
+      if (pct >= 61) return 'ब-2';
+      if (pct >= 51) return 'क-1';
+      if (pct >= 41) return 'क-2';
+      if (pct >= 33) return 'ड';
+      if (pct >= 21) return 'इ-1';
+      return 'इ-2';
+    }
+    function getGradeEN(pct) {
+      if (pct >= 91) return 'A1';
+      if (pct >= 81) return 'A2';
+      if (pct >= 71) return 'B1';
+      if (pct >= 61) return 'B2';
+      if (pct >= 51) return 'C1';
+      if (pct >= 41) return 'C2';
+      if (pct >= 33) return 'D';
+      if (pct >= 21) return 'E1';
+      return 'E2';
+    }
+    function getPragatGrade(pct) {
+      if (pct >= 80) return { g: 'अ', status: 'प्रगत' };
+      if (pct >= 60) return { g: 'ब', status: 'प्रगत' };
+      if (pct >= 40) return { g: 'क', status: 'प्रगत' };
+      return { g: 'ड', status: 'अप्रगत' };
+    }
+
+    function getWeightSum(obj) {
+      return Object.values(obj || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    }
+
+    function calcSubjectTerm(stu, cls, term, sid) {
+      const sub = ALL_SUBJECTS.find(s => s.id === sid);
+      const w = appData.classes[cls].weightage;
+      const cfg = sub.type === 'act' ? w.act : w.core;
+      const maxA = getWeightSum(cfg.aakarik);
+      const maxS = getWeightSum(cfg.sankalit);
+      const maxT = maxA + maxS;
+      const m = (stu.marks && stu.marks[term] && stu.marks[term][sid]) ? stu.marks[term][sid] : { a:{}, s:{} };
+      let obtA = 0, obtS = 0;
+      AAKARIK_TOOLS.forEach(t => { obtA += Number(m.a && m.a[t.id]) || 0; });
+      SANKALIT_TOOLS.forEach(t => { obtS += Number(m.s && m.s[t.id]) || 0; });
+      const obtT = obtA + obtS;
+      const pct = maxT > 0 ? Math.round((obtT / maxT) * 100) : 0;
+      return { obtA, maxA, obtS, maxS, obtT, maxT, pct, grade: getGradeMR(pct), gradeEN: getGradeEN(pct), raw: m };
+    }
+
+    function calcStudentSummary(stu, cls) {
+      const subs = getActiveSubjects(cls);
+      let t1Obt = 0, t1Max = 0, t2Obt = 0, t2Max = 0;
+      subs.forEach(sid => {
+        const r1 = calcSubjectTerm(stu, cls, 1, sid);
+        const r2 = calcSubjectTerm(stu, cls, 2, sid);
+        t1Obt += r1.obtT; t1Max += r1.maxT;
+        t2Obt += r2.obtT; t2Max += r2.maxT;
+      });
+      const t1Pct = t1Max ? Math.round((t1Obt / t1Max) * 100) : 0;
+      const t2Pct = t2Max ? Math.round((t2Obt / t2Max) * 100) : 0;
+      const annObt = t1Obt + t2Obt;
+      const annMax = t1Max + t2Max;
+      const annPct = annMax ? Number(((annObt / annMax) * 100).toFixed(2)) : 0;
+      const totalAtt = (stu.att || []).reduce((a, b) => a + (Number(b) || 0), 0);
+      const totalWork = (appData.classes[cls].workDays || DEFAULT_WORK_DAYS).reduce((a, b) => a + (Number(b) || 0), 0);
+      return { t1Obt, t1Max, t1Pct, t1Grade: getGradeMR(t1Pct), t2Obt, t2Max, t2Pct, t2Grade: getGradeMR(t2Pct), annObt, annMax, annPct, annGrade: getGradeMR(annPct), totalAtt, totalWork };
+    }
+
+    // Navigation & Class Switch
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+      document.getElementById('nav-' + tab).classList.add('active');
+      if (tab === 'home') renderHome();
+      if (tab === 'students') renderStudents();
+      if (tab === 'marks') renderMarksView();
+      if (tab === 'print') { populatePrintStudents(); renderPrintPreview(); }
+      if (tab === 'settings') loadSchoolSettingsUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openReportDirect(rep) {
+      document.getElementById('repType').value = rep;
+      if (['annual_form','aarakhada','shreni_marathi','shreni_english'].includes(rep)) {
+        document.getElementById('repOrient').value = 'landscape';
+      } else {
+        document.getElementById('repOrient').value = 'portrait';
+      }
+      switchTab('print');
+    }
+
+    function changeClass(val) {
+      appData.currentClass = Number(val);
+      const subs = getActiveSubjects(appData.currentClass);
+      if (!subs.includes(marksSubject)) marksSubject = subs[0];
+      saveData();
+      refreshAllLabels();
+      const activeView = document.querySelector('.view.active').id.replace('view-', '');
+      switchTab(activeView);
+    }
+
+    function refreshAllLabels() {
+      const c = appData.currentClass;
+      document.getElementById('globalClassSelect').value = c;
+      document.getElementById('topSchoolName').textContent = appData.school.name + ' (' + appData.school.year + ')';
+      document.getElementById('homeClassLbl').textContent = CLASS_LABELS[c];
+      document.getElementById('stuClassLbl').textContent = CLASS_LABELS[c];
+      document.getElementById('printClassLbl').textContent = CLASS_LABELS[c];
+      const w = appData.classes[c].weightage.core;
+      document.getElementById('homeRatioLbl').textContent = `आकारिक ${getWeightSum(w.aakarik)} : संकलित ${getWeightSum(w.sankalit)}`;
+    }
+
+    // ==================== 1. HOME RENDER ====================
+    function renderHome() {
+      refreshAllLabels();
+      const c = appData.currentClass;
+      const stus = appData.classes[c].students;
+      const boys = stus.filter(s => s.gender === 'मुलगा').length;
+      const girls = stus.filter(s => s.gender === 'मुलगी').length;
+      const subs = getActiveSubjects(c).length;
+      document.getElementById('homeStats').innerHTML = `
+        <div class="stat-box"><div class="stat-val">${stus.length}</div><div class="stat-lbl">एकूण विद्यार्थी</div></div>
+        <div class="stat-box" style="border-left-color:#2563eb;"><div class="stat-val">${boys}</div><div class="stat-lbl">मुले</div></div>
+        <div class="stat-box" style="border-left-color:#ec4899;"><div class="stat-val">${girls}</div><div class="stat-lbl">मुली</div></div>
+        <div class="stat-box" style="border-left-color:#10b981;"><div class="stat-val">${subs}</div><div class="stat-lbl">एकूण विषय</div></div>
+      `;
+      let rows = `<thead><tr><th>इयत्ता</th><th>मुले</th><th>मुली</th><th>एकूण</th><th>आकारिक:संकलित</th></tr></thead><tbody>`;
+      let tb = 0, tg = 0;
+      for (let i = 1; i <= 8; i++) {
+        const list = appData.classes[i].students;
+        const b = list.filter(s => s.gender === 'मुलगा').length;
+        const g = list.filter(s => s.gender === 'मुलगी').length;
+        tb += b; tg += g;
+        const w = appData.classes[i].weightage.core;
+        rows += `<tr style="cursor:pointer;${i===c?'background:#e0f2fe;font-weight:700;':''}" onclick="changeClass(${i})">
+          <td>इयत्ता ${CLASS_LABELS[i]}</td><td>${b}</td><td>${g}</td><td>${b+g}</td><td>${getWeightSum(w.aakarik)} : ${getWeightSum(w.sankalit)}</td>
+        </tr>`;
+      }
+      rows += `<tr style="background:#f1f5f9;font-weight:800;"><td>एकूण पट</td><td>${tb}</td><td>${tg}</td><td>${tb+tg}</td><td>1ली ते 8वी</td></tr></tbody>`;
+      document.getElementById('allClassSummary').innerHTML = rows;
+    }
+
+    // ==================== 2. STUDENTS RENDER & CRUD ====================
+    function renderStudents() {
+      const c = appData.currentClass;
+      const q = (document.getElementById('stuSearch').value || '').toLowerCase();
+      const list = appData.classes[c].students
+        .slice().sort((a,b) => a.roll - b.roll)
+        .filter(s => !q || s.name.toLowerCase().includes(q) || String(s.reg).includes(q));
+      const tbody = document.getElementById('stuTableBody');
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" style="padding:18px;color:#64748b;">या इयत्तेत अद्याप विद्यार्थी नाहीत. "+ नवीन विद्यार्थी" वर क्लिक करा.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(s => `
+        <tr>
+          <td>${s.roll}</td>
+          <td>${s.reg || '-'}</td>
+          <td class="left"><b>${s.name}</b></td>
+          <td>${s.mother || '-'}</td>
+          <td>${s.gender}</td>
+          <td>${s.caste || '-'}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm btn-outline" onclick="openStudentModal('${s.id}')">✏️ एडिट</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteStudent('${s.id}')">🗑️</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openStudentModal(id) {
+      const c = appData.currentClass;
+      const stus = appData.classes[c].students;
+      const s = id ? stus.find(x => x.id === id) : null;
+      document.getElementById('stuModalTitle').textContent = s ? 'विद्यार्थी माहिती एडिट करा' : `नवीन विद्यार्थी जोडा (इयत्ता ${CLASS_LABELS[c]})`;
+      document.getElementById('mStuId').value = s ? s.id : '';
+      document.getElementById('mRoll').value = s ? s.roll : (stus.length ? Math.max(...stus.map(x=>x.roll)) + 1 : 1);
+      document.getElementById('mReg').value = s ? s.reg : '';
+      document.getElementById('mName').value = s ? s.name : '';
+      document.getElementById('mGender').value = s ? s.gender : 'मुलगा';
+      document.getElementById('mDob').value = s ? s.dob : '';
+      document.getElementById('mMother').value = s ? s.mother : '';
+      document.getElementById('mFather').value = s ? s.father : '';
+      document.getElementById('mCaste').value = s ? s.caste : '';
+      document.getElementById('mCat').value = s ? s.category : '';
+      document.getElementById('mRel').value = s ? (s.religion || 'हिंदू') : 'हिंदू';
+      document.getElementById('mPhone').value = s ? s.phone : '';
+      document.getElementById('mAadhar').value = s ? s.aadhar : '';
+      document.getElementById('mAdmDate').value = s ? s.admDate : '';
+      document.getElementById('mAddr').value = s ? s.addr : 'ईळदा ता. अर्जुनी मोर. जि. गोंदिया';
+      document.getElementById('stuModal').classList.add('open');
+    }
+
+    function saveStudent() {
+      const c = appData.currentClass;
+      const id = document.getElementById('mStuId').value;
+      const name = document.getElementById('mName').value.trim();
+      if (!name) { alert('कृपया विद्यार्थ्याचे नाव प्रविष्ट करा!'); return; }
+      const roll = Number(document.getElementById('mRoll').value) || 1;
+      const fields = {
+        roll,
+        reg: document.getElementById('mReg').value.trim(),
+        name,
+        gender: document.getElementById('mGender').value,
+        dob: document.getElementById('mDob').value,
+        mother: document.getElementById('mMother').value.trim(),
+        father: document.getElementById('mFather').value.trim(),
+        caste: document.getElementById('mCaste').value.trim(),
+        category: document.getElementById('mCat').value.trim(),
+        religion: document.getElementById('mRel').value.trim(),
+        phone: document.getElementById('mPhone').value.trim(),
+        aadhar: document.getElementById('mAadhar').value.trim(),
+        admDate: document.getElementById('mAdmDate').value,
+        addr: document.getElementById('mAddr').value.trim()
+      };
+      if (id) {
+        const s = appData.classes[c].students.find(x => x.id === id);
+        if (s) Object.assign(s, fields);
+      } else {
+        const stu = createStudentObj(c, roll, fields.reg, fields.name, fields.mother, fields.gender, fields.caste, appData.classes[c].students.length + 1);
+        Object.assign(stu, fields);
+        appData.classes[c].students.push(stu);
+      }
+      saveData();
+      closeModal('stuModal');
+      renderStudents();
+    }
+
+    function deleteStudent(id) {
+      if (!confirm('हा विद्यार्थी कायमचा काढून टाकायचा का?')) return;
+      const c = appData.currentClass;
+      appData.classes[c].students = appData.classes[c].students.filter(s => s.id !== id);
+      saveData();
+      renderStudents();
+    }
+
+    function openBulkAddModal() {
+      document.getElementById('bulkText').value = '';
+      document.getElementById('bulkModal').classList.add('open');
+    }
+
+    function saveBulkStudents() {
+      const c = appData.currentClass;
+      const lines = document.getElementById('bulkText').value.split('\n').map(l => l.trim()).filter(Boolean);
+      if (!lines.length) return;
+      let nextRoll = appData.classes[c].students.length ? Math.max(...appData.classes[c].students.map(s => s.roll)) + 1 : 1;
+      lines.forEach((line, idx) => {
+        const p = line.split(',').map(x => x.trim());
+        const stu = createStudentObj(c, nextRoll++, p[2] || '', p[0], p[1] || '', p[3] || 'मुलगा', p[4] || '', nextRoll + idx);
+        appData.classes[c].students.push(stu);
+      });
+      saveData();
+      closeModal('bulkModal');
+      renderStudents();
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // ==================== 3. MARKS / ATTENDANCE / NONDI / WEIGHTAGE ====================
+    function setMarksSubtab(tab) {
+      marksSubtab = tab;
+      document.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
+      document.getElementById('mtab-' + tab).classList.add('active');
+      renderMarksView();
+    }
+
+    function renderMarksView() {
+      const c = appData.currentClass;
+      const stus = appData.classes[c].students.slice().sort((a,b) => a.roll - b.roll);
+      const panel = document.getElementById('marksPanel');
+      const actSubs = getActiveSubjects(c);
+      if (!actSubs.includes(marksSubject)) marksSubject = actSubs[0];
+
+      if (marksSubtab === 'aakarik' || marksSubtab === 'sankalit') {
+        const isA = marksSubtab === 'aakarik';
+        const subObj = ALL_SUBJECTS.find(s => s.id === marksSubject);
+        const w = appData.classes[c].weightage;
+        const cfg = subObj.type === 'act' ? w.act : w.core;
+        const tools = isA ? AAKARIK_TOOLS : SANKALIT_TOOLS;
+        const maxMap = isA ? cfg.aakarik : cfg.sankalit;
+        const activeTools = tools.filter(t => (Number(maxMap[t.id]) || 0) > 0);
+        const maxTotal = getWeightSum(maxMap);
+
+        let html = `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;">
+            <select onchange="marksTerm=Number(this.value);renderMarksView()">
+              <option value="1" ${marksTerm===1?'selected':''}>प्रथम सत्र</option>
+              <option value="2" ${marksTerm===2?'selected':''}>द्वितीय सत्र</option>
+            </select>
+            <select onchange="marksSubject=this.value;renderMarksView()" style="flex:1;min-width:160px;">
+              ${actSubs.map(sid => {
+                const s = ALL_SUBJECTS.find(x => x.id === sid);
+                return `<option value="${sid}" ${sid===marksSubject?'selected':''}>${s.name}</option>`;
+              }).join('')}
+            </select>
+            <span style="font-weight:700;color:#0095b6;font-size:12.5px;">एकूण पैकी गुण: ${maxTotal}</span>
+          </div>
+        `;
+        if (!activeTools.length) {
+          html += `<p style="color:#64748b;text-align:center;padding:16px;">या विषयासाठी ${isA?'आकारिक':'संकलित'} गुण (0) आहेत. गरज असल्यास "⚙️ भारांश एडिट करा" मध्ये बदल करा.</p>`;
+          panel.innerHTML = html;
+          return;
+        }
+        if (!stus.length) {
+          html += `<p style="color:#64748b;text-align:center;padding:16px;">विद्यार्थी उपलब्ध नाहीत.</p>`;
+          panel.innerHTML = html; return;
+        }
+        html += `<div class="table-wrap"><table class="ui-table"><thead><tr><th>ह.क्र.</th><th>विद्यार्थ्याचे नाव</th>`;
+        activeTools.forEach(t => { html += `<th>${t.label}<br><small>(${maxMap[t.id]})</small></th>`; });
+        html += `<th>एकूण<br><small>(${maxTotal})</small></th></tr></thead><tbody>`;
+        stus.forEach(stu => {
+          if (!stu.marks) stu.marks = {1:{}, 2:{}};
+          if (!stu.marks[marksTerm]) stu.marks[marksTerm] = {};
+          if (!stu.marks[marksTerm][marksSubject]) stu.marks[marksTerm][marksSubject] = {a:{}, s:{}};
+          const bag = isA ? stu.marks[marksTerm][marksSubject].a : stu.marks[marksTerm][marksSubject].s;
+          let rowSum = 0;
+          html += `<tr><td>${stu.roll}</td><td class="left"><b>${stu.name}</b></td>`;
+          activeTools.forEach(t => {
+            const val = Number(bag[t.id]) || 0;
+            rowSum += val;
+            html += `<td><input type="number" class="num-in" min="0" max="${maxMap[t.id]}" value="${val}" onchange="updateMark('${stu.id}','${marksSubject}',${marksTerm},'${isA?'a':'s'}','${t.id}',this.value,${maxMap[t.id]})" /></td>`;
+          });
+          html += `<td style="font-weight:800;color:#0f4c81;" id="sum_${stu.id}">${rowSum}</td></tr>`;
+        });
+        html += `</tbody></table></div>`;
+        panel.innerHTML = html;
+      }
+      else if (marksSubtab === 'attendance') {
+        const wd = appData.classes[c].workDays;
+        const totWd = wd.reduce((a,b) => a + (Number(b)||0), 0);
+        let html = `<div class="card-title"><span>📅 मासिक उपस्थिती पत्रक (जून ते मे)</span><span style="font-size:12px;">एकूण कामाचे दिवस: ${totWd}</span></div>`;
+        html += `<div class="table-wrap"><table class="ui-table"><thead><tr><th>ह.क्र.</th><th>नाव</th>`;
+        MONTHS.forEach(m => html += `<th>${m}</th>`);
+        html += `<th>एकूण</th></tr><tr style="background:#e0f2fe;"><td colspan="2"><b>कामाचे दिवस</b></td>`;
+        MONTHS.forEach((m, i) => {
+          html += `<td><input type="number" class="num-in" style="width:44px;" min="0" max="31" value="${wd[i]}" onchange="updateWorkDay(${i},this.value)" /></td>`;
+        });
+        html += `<td><b>${totWd}</b></td></tr></thead><tbody>`;
+        stus.forEach(stu => {
+          if (!stu.att) stu.att = [...wd];
+          const tot = stu.att.reduce((a,b) => a + (Number(b)||0), 0);
+          html += `<tr><td>${stu.roll}</td><td class="left"><b>${stu.name}</b></td>`;
+          MONTHS.forEach((m, i) => {
+            html += `<td><input type="number" class="num-in" style="width:44px;" min="0" max="${wd[i]}" value="${stu.att[i]||0}" onchange="updateAtt('${stu.id}',${i},this.value)" /></td>`;
+          });
+          html += `<td><b>${tot}</b></td></tr>`;
+        });
+        html += `</tbody></table></div>`;
+        panel.innerHTML = html;
+      }
+      else if (marksSubtab === 'nondi') {
+        if (!stus.length) { panel.innerHTML = '<p>विद्यार्थी उपलब्ध नाहीत.</p>'; return; }
+        const selId = window._nondiStuId && stus.some(s => s.id === window._nondiStuId) ? window._nondiStuId : stus[0].id;
+        window._nondiStuId = selId;
+        const stu = stus.find(s => s.id === selId);
+        const isF = stu.gender === 'मुलगी';
+        const vpOpts = isF ? NONDI_LIST.vp_f : NONDI_LIST.vp_m;
+        const acOpts = isF ? NONDI_LIST.ac_f : NONDI_LIST.ac_m;
+        const saOpts = NONDI_LIST.sa;
+        const mkOpt = (arr, cur) => arr.map(x => `<option value="${x.replace(/"/g,'&quot;')}" ${x===cur?'selected':''}>${x}</option>`).join('');
+
+        panel.innerHTML = `
+          <div style="margin-bottom:12px;">
+            <label style="font-weight:700;font-size:12px;color:#0f4c81;">विद्यार्थी निवडा:</label>
+            <select style="width:100%;margin-top:4px;" onchange="window._nondiStuId=this.value;renderMarksView()">
+              ${stus.map(s => `<option value="${s.id}" ${s.id===selId?'selected':''}>${s.roll}. ${s.name}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>सत्र 1 - वजन (kg)</label><input type="number" value="${stu.health.w1}" onchange="updateHealth('${stu.id}','w1',this.value)" /></div>
+            <div class="field"><label>सत्र 1 - उंची (cm)</label><input type="number" value="${stu.health.h1}" onchange="updateHealth('${stu.id}','h1',this.value)" /></div>
+            <div class="field"><label>सत्र 2 - वजन (kg)</label><input type="number" value="${stu.health.w2}" onchange="updateHealth('${stu.id}','w2',this.value)" /></div>
+            <div class="field"><label>सत्र 2 - उंची (cm)</label><input type="number" value="${stu.health.h2}" onchange="updateHealth('${stu.id}','h2',this.value)" /></div>
+          </div>
+          <hr style="margin:12px 0;border:none;border-top:1px solid #e2e8f0;" />
+          <div class="form-grid">
+            <div class="field"><label>सत्र 1 - विशेष प्रगती</label><select onchange="updateNondi('${stu.id}','vp1',this.value)">${mkOpt(vpOpts, stu.nondi.vp1)}</select></div>
+            <div class="field"><label>सत्र 1 - आवड / छंद</label><select onchange="updateNondi('${stu.id}','ac1',this.value)">${mkOpt(acOpts, stu.nondi.ac1)}</select></div>
+            <div class="field"><label>सत्र 1 - सुधारणा आवश्यक</label><select onchange="updateNondi('${stu.id}','sa1',this.value)">${mkOpt(saOpts, stu.nondi.sa1)}</select></div>
+            <div class="field"><label>सत्र 1 - व्यक्तिमत्त्व गुणविशेष</label><input value="${stu.nondi.pers1||''}" onchange="updateNondi('${stu.id}','pers1',this.value)" /></div>
+            <div class="field"><label>सत्र 2 - विशेष प्रगती</label><select onchange="updateNondi('${stu.id}','vp2',this.value)">${mkOpt(vpOpts, stu.nondi.vp2)}</select></div>
+            <div class="field"><label>सत्र 2 - आवड / छंद</label><select onchange="updateNondi('${stu.id}','ac2',this.value)">${mkOpt(acOpts, stu.nondi.ac2)}</select></div>
+            <div class="field"><label>सत्र 2 - सुधारणा आवश्यक</label><select onchange="updateNondi('${stu.id}','sa2',this.value)">${mkOpt(saOpts, stu.nondi.sa2)}</select></div>
+            <div class="field"><label>सत्र 2 - व्यक्तिमत्त्व गुणविशेष</label><input value="${stu.nondi.pers2||''}" onchange="updateNondi('${stu.id}','pers2',this.value)" /></div>
+          </div>
+        `;
+      }
+      else if (marksSubtab === 'weight') {
+        const w = appData.classes[c].weightage;
+        const cA = getWeightSum(w.core.aakarik), cS = getWeightSum(w.core.sankalit);
+        const aA = getWeightSum(w.act.aakarik);
+        panel.innerHTML = `
+          <div class="card-title">
+            <span>⚙️ इयत्ता ${CLASS_LABELS[c]} साठी भारांश (पैकी गुण) एडिट करा</span>
+            <button class="btn btn-sm btn-outline" onclick="resetClassWeightage()">🔄 डिफॉल्ट करा</button>
+          </div>
+          <p style="font-size:12px;color:#475569;margin-top:0;"><b>मुख्य विषय (भाषा, गणित, विज्ञान इ.):</b> आकारिक = <b>${cA}</b> + संकलित = <b>${cS}</b> = एकूण <b>${cA+cS}</b></p>
+          <div class="form-grid" style="margin-bottom:12px;">
+            ${AAKARIK_TOOLS.map(t => `<div class="field"><label>आकारिक: ${t.label}</label><input type="number" min="0" max="100" value="${w.core.aakarik[t.id]||0}" onchange="updateWeight('core','aakarik','${t.id}',this.value)" /></div>`).join('')}
+          </div>
+          <div class="form-grid" style="margin-bottom:14px;">
+            ${SANKALIT_TOOLS.map(t => `<div class="field"><label>संकलित: ${t.label}</label><input type="number" min="0" max="100" value="${w.core.sankalit[t.id]||0}" onchange="updateWeight('core','sankalit','${t.id}',this.value)" /></div>`).join('')}
+          </div>
+          <hr style="border:none;border-top:1px solid #cbd5e1;margin:12px 0;" />
+          <p style="font-size:12px;color:#475569;"><b>कला, कार्यानुभव, शा. शिक्षण (एकूण आकारिक = ${aA}):</b></p>
+          <div class="form-grid">
+            ${AAKARIK_TOOLS.map(t => `<div class="field"><label>${t.label}</label><input type="number" min="0" max="100" value="${w.act.aakarik[t.id]||0}" onchange="updateWeight('act','aakarik','${t.id}',this.value)" /></div>`).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function updateMark(stuId, sid, term, kind, tool, val, max) {
+      const c = appData.currentClass;
+      const stu = appData.classes[c].students.find(s => s.id === stuId);
+      if (!stu) return;
+      let v = Math.max(0, Math.min(max, Number(val) || 0));
+      stu.marks[term][sid][kind][tool] = v;
+      saveData();
+      const bag = stu.marks[term][sid][kind];
+      const sum = Object.values(bag).reduce((a,b) => a + (Number(b)||0), 0);
+      const el = document.getElementById('sum_' + stuId);
+      if (el) el.textContent = sum;
+    }
+    function updateWorkDay(idx, val) {
+      appData.classes[appData.currentClass].workDays[idx] = Math.max(0, Math.min(31, Number(val)||0));
+      saveData(); renderMarksView();
+    }
+    function updateAtt(stuId, idx, val) {
+      const stu = appData.classes[appData.currentClass].students.find(s => s.id === stuId);
+      if (stu) { stu.att[idx] = Math.max(0, Number(val)||0); saveData(); renderMarksView(); }
+    }
+    function updateHealth(stuId, key, val) {
+      const stu = appData.classes[appData.currentClass].students.find(s => s.id === stuId);
+      if (stu) { stu.health[key] = Number(val)||0; saveData(); }
+    }
+    function updateNondi(stuId, key, val) {
+      const stu = appData.classes[appData.currentClass].students.find(s => s.id === stuId);
+      if (stu) { stu.nondi[key] = val; saveData(); }
+    }
+    function updateWeight(group, kind, tool, val) {
+      appData.classes[appData.currentClass].weightage[group][kind][tool] = Math.max(0, Number(val)||0);
+      saveData(); refreshAllLabels(); renderMarksView();
+    }
+    function resetClassWeightage() {
+      const c = appData.currentClass;
+      appData.classes[c].weightage = getDefaultWeightage(c);
+      saveData(); refreshAllLabels(); renderMarksView();
+    }
+
+    // ==================== 4. PRINT & PDF HUB ====================
+    function populatePrintStudents() {
+      const stus = appData.classes[appData.currentClass].students.slice().sort((a,b)=>a.roll-b.roll);
+      const sel = document.getElementById('repStudent');
+      sel.innerHTML = stus.length
+        ? stus.map(s => `<option value="${s.id}">${s.roll}. ${s.name}</option>`).join('')
+        : `<option value="">विद्यार्थी नाहीत</option>`;
+    }
+
+    function renderPrintPreview() {
+      const type = document.getElementById('repType').value;
+      const term = Number(document.getElementById('repTerm').value);
+      const scope = document.getElementById('repScope').value;
+      const side = document.getElementById('repSide').value;
+      const orient = document.getElementById('repOrient').value;
+      const stuId = document.getElementById('repStudent').value;
+      const c = appData.currentClass;
+      const stus = appData.classes[c].students.slice().sort((a,b)=>a.roll-b.roll);
+
+      // Toggle relevant controls
+      const isIndividual = ['progress','cce','cumulative'].includes(type);
+      document.getElementById('repScopeWrap').style.display = isIndividual ? 'block' : 'none';
+      document.getElementById('repStudentWrap').style.display = (isIndividual && scope === 'single') ? 'block' : 'none';
+      document.getElementById('repSideWrap').style.display = type === 'progress' ? 'block' : 'none';
+      document.getElementById('repTermWrap').style.display = ['cce','pragat'].includes(type) ? 'block' : 'none';
+
+      // Set dynamic @page orientation
+      let st = document.getElementById('dynPageStyle');
+      if (!st) { st = document.createElement('style'); st.id = 'dynPageStyle'; document.head.appendChild(st); }
+      st.textContent = `@page { size: A4 ${orient}; margin: 6mm; }`;
+
+      const area = document.getElementById('printArea');
+      if (!stus.length) {
+        area.innerHTML = `<div class="a4-page ${orient}"><h3 style="text-align:center;color:#64748b;margin-top:40px;">इयत्ता ${CLASS_LABELS[c]} मध्ये अद्याप विद्यार्थी जोडलेले नाहीत.</h3></div>`;
+        return;
+      }
+
+      const targetStus = (isIndividual && scope === 'single') ? [stus.find(s => s.id === stuId) || stus[0]] : stus;
+      let html = '';
+
+      if (type === 'progress') {
+        targetStus.forEach(s => { html += buildProgressCardHTML(s, c, side, orient); });
+      } else if (type === 'cce') {
+        targetStus.forEach(s => { html += buildCCERegisterHTML(s, c, term, orient); });
+      } else if (type === 'cumulative') {
+        targetStus.forEach(s => { html += buildCumulativeHTML(s, c, orient); });
+      } else if (type === 'annual_form') {
+        html = buildAnnualFormHTML(stus, c, orient);
+      } else if (type === 'aarakhada') {
+        html = buildAarakhadaHTML(stus, c, orient);
+      } else if (type === 'shreni_marathi') {
+        html = buildShreniMarathiHTML(stus, c, orient);
+      } else if (type === 'shreni_english') {
+        html = buildShreniEnglishHTML(stus, c, orient);
+      } else if (type === 'pragat') {
+        html = buildPragatHTML(stus, c, term, orient);
+      }
+      area.innerHTML = html;
+    }
+
+    // REPORT 1: Colorful Progress Card (Front & Back)
+    function buildProgressCardHTML(s, cls, side, orient) {
+      const sc = appData.school;
+      const sum = calcStudentSummary(s, cls);
+      const wd = appData.classes[cls].workDays;
+      const subs = getActiveSubjects(cls);
+      let out = '';
+
+      if (side === 'both' || side === 'front') {
+        out += `<div class="a4-page ${orient}"><div class="pc-frame">
+          <div class="pc-banner">
+            <div style="font-size:11px;letter-spacing:1px;">॥ विद्या विनयेन शोभते ॥</div>
+            <h2>${sc.name}</h2>
+            <p>${sc.place} | शैक्षणिक वर्ष: ${sc.year}</p>
+            <span class="pc-badge">विद्यार्थी प्रगती पत्रक — इयत्ता ${CLASS_LABELS[cls]} (तुकडी ${sc.div})</span>
+          </div>
+          <table class="pc-table">
+            <tr><th style="width:22%;">विद्यार्थ्याचे नाव</th><td colspan="3" style="text-align:left;font-weight:800;font-size:13px;">${s.name}</td></tr>
+            <tr><th>हजेरी क्रमांक</th><td><b>${s.roll}</b></td><th>रजि. क्रमांक</th><td><b>${s.reg || '-'}</b></td></tr>
+            <tr><th>आईचे नाव</th><td>${s.mother || '-'}</td><th>जन्म दिनांक</th><td>${s.dob || '-'}</td></tr>
+            <tr><th>वडिलांचे नाव</th><td>${s.father || '-'}</td><th>लिंग / जात</th><td>${s.gender} ${s.caste ? '/ ' + s.caste : ''}</td></tr>
+            <tr><th>मोबाईल नंबर</th><td>${s.phone || '-'}</td><th>पत्ता</th><td>${s.addr || '-'}</td></tr>
+          </table>
+
+          <h4 style="margin:8px 0 4px;color:#0f4c81;font-size:12.5px;">📅 मासिक उपस्थिती पत्रक (एकूण हजर: ${sum.totalAtt} / ${sum.totalWork} दिवस)</h4>
+          <table class="pc-table" style="font-size:10.5px;">
+            <tr><th>महिना</th>${MONTHS.map(m=>`<th>${m}</th>`).join('')}<th>एकूण</th></tr>
+            <tr><td><b>कामाचे</b></td>${wd.map(d=>`<td>${d}</td>`).join('')}<td><b>${sum.totalWork}</b></td></tr>
+            <tr><td><b>हजर</b></td>${(s.att||wd).map(d=>`<td>${d}</td>`).join('')}<td><b>${sum.totalAtt}</b></td></tr>
+            <tr><td><b>पालक स्वा.</b></td>${MONTHS.map(()=>`<td></td>`).join('')}<td></td></tr>
+          </table>
+
+          <h4 style="margin:8px 0 4px;color:#0f4c81;font-size:12.5px;">🩺 आरोग्यविषयक माहिती</h4>
+          <table class="pc-table">
+            <tr><th>सत्र</th><th>वजन (kg)</th><th>उंची (cm)</th><th>वैद्यकीय अभिप्राय</th></tr>
+            <tr><td>प्रथम सत्र</td><td>${s.health.w1} kg</td><td>${s.health.h1} cm</td><td rowspan="2">${s.health.remark || 'उत्तम'}</td></tr>
+            <tr><td>द्वितीय सत्र</td><td>${s.health.w2} kg</td><td>${s.health.h2} cm</td></tr>
+          </table>
+
+          <h4 style="margin:8px 0 4px;color:#0f4c81;font-size:12.5px;">📊 श्रेणी तक्ता (SCERT)</h4>
+          <table class="pc-table" style="font-size:10.5px;">
+            <tr><th>टक्के</th><th>91-100</th><th>81-90</th><th>71-80</th><th>61-70</th><th>51-60</th><th>41-50</th><th>33-40</th><th>21-32</th><th>0-20</th></tr>
+            <tr><td><b>श्रेणी</b></td><td>अ-1</td><td>अ-2</td><td>ब-1</td><td>ब-2</td><td>क-1</td><td>क-2</td><td>ड</td><td>इ-1</td><td>इ-2</td></tr>
+          </table>
+
+          <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px 10px;font-size:11.5px;margin-top:8px;">
+            <b>वार्षिक निकाल:</b> इयत्ता <b>${CLASS_LABELS[cls]}</b> मध्ये उत्तीर्ण होऊन पुढील वर्गात प्रवेश देण्यात आला आहे. |
+            <b>उन्हाळा सुट्टी:</b> ${sc.vac} | <b>शाळा सुरू:</b> ${sc.reopen}
+          </div>
+          <div class="sig-row"><span>वर्गशिक्षक स्वाक्षरी<br><small>(${sc.teacher})</small></span><span>पालक स्वाक्षरी</span><span>मुख्याध्यापक स्वाक्षरी<br><small>(${sc.hm})</small></span></div>
+          <div class="print-credit">${CREDIT_TEXT}</div>
+        </div></div>`;
+      }
+
+      if (side === 'both' || side === 'back') {
+        out += `<div class="a4-page ${orient}"><div class="pc-frame">
+          <div class="pc-banner" style="padding:7px;">
+            <h2 style="font-size:15px;">विषयनिहाय संपादणूक व वर्णनात्मक नोंदी (Back Side)</h2>
+            <p>${s.name} | इयत्ता ${CLASS_LABELS[cls]} | हजेरी क्र. ${s.roll} | वर्ष ${sc.year}</p>
+          </div>
+          <table class="pc-table">
+            <thead>
+              <tr>
+                <th rowspan="2">अ.क्र.</th><th rowspan="2">विषय</th>
+                <th colspan="4">प्रथम सत्र</th><th colspan="4">द्वितीय सत्र</th><th colspan="2">वार्षिक</th>
+              </tr>
+              <tr><th>आकारिक</th><th>संकलित</th><th>एकूण</th><th>श्रेणी</th><th>आकारिक</th><th>संकलित</th><th>एकूण</th><th>श्रेणी</th><th>सरासरी</th><th>श्रेणी</th></tr>
+            </thead>
+            <tbody>
+              ${subs.map((sid, idx) => {
+                const sub = ALL_SUBJECTS.find(x=>x.id===sid);
+                const r1 = calcSubjectTerm(s, cls, 1, sid);
+                const r2 = calcSubjectTerm(s, cls, 2, sid);
+                const avg = Math.round((r1.pct + r2.pct) / 2);
+                return `<tr>
+                  <td>${idx+1}</td><td style="text-align:left;font-weight:700;">${sub.name}</td>
+                  <td>${r1.obtA}</td><td>${r1.maxS ? r1.obtS : '-'}</td><td><b>${r1.obtT}</b></td><td><b>${r1.grade}</b></td>
+                  <td>${r2.obtA}</td><td>${r2.maxS ? r2.obtS : '-'}</td><td><b>${r2.obtT}</b></td><td><b>${r2.grade}</b></td>
+                  <td><b>${avg}%</b></td><td><b>${getGradeMR(avg)}</b></td>
+                </tr>`;
+              }).join('')}
+              <tr style="background:#e0f2fe;font-weight:800;">
+                <td colspan="2">एकूण संपादणूक</td>
+                <td colspan="2">${sum.t1Obt} / ${sum.t1Max}</td><td>${sum.t1Pct}%</td><td>${sum.t1Grade}</td>
+                <td colspan="2">${sum.t2Obt} / ${sum.t2Max}</td><td>${sum.t2Pct}%</td><td>${sum.t2Grade}</td>
+                <td>${sum.annPct}%</td><td>${sum.annGrade}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h4 style="margin:10px 0 4px;color:#0f4c81;font-size:12.5px;">📝 वर्णनात्मक नोंदी (सातत्यपूर्ण सर्वंकष मूल्यमापन)</h4>
+          <table class="pc-table">
+            <tr><th style="width:22%;">नोंदीचा प्रकार</th><th style="width:39%;">प्रथम सत्र</th><th style="width:39%;">द्वितीय सत्र</th></tr>
+            <tr><td><b>विशेष प्रगती</b></td><td style="text-align:left;">${s.nondi.vp1}</td><td style="text-align:left;">${s.nondi.vp2}</td></tr>
+            <tr><td><b>आवड / छंद</b></td><td style="text-align:left;">${s.nondi.ac1}</td><td style="text-align:left;">${s.nondi.ac2}</td></tr>
+            <tr><td><b>आवश्यक सुधारणा</b></td><td style="text-align:left;">${s.nondi.sa1}</td><td style="text-align:left;">${s.nondi.sa2}</td></tr>
+            <tr><td><b>व्यक्तिमत्त्व गुणविशेष</b></td><td style="text-align:left;">${s.nondi.pers1 || '-'}</td><td style="text-align:left;">${s.nondi.pers2 || '-'}</td></tr>
+          </table>
+
+          <div class="sig-row" style="margin-top:28px;"><span>वर्गशिक्षक स्वाक्षरी</span><span>पालक स्वाक्षरी</span><span>मुख्याध्यापक स्वाक्षरी</span></div>
+          <div class="print-credit">${CREDIT_TEXT}</div>
+        </div></div>`;
+      }
+      return out;
+    }
+
+    // REPORT 2: SCERT Cyan/Blue CCE Register (Exact match to uploaded photo)
+    function buildCCERegisterHTML(s, cls, term, orient) {
+      const sc = appData.school;
+      const w = appData.classes[cls].weightage;
+      const actSubs = getActiveSubjects(cls);
+      return `<div class="a4-page ${orient}">
+        <div class="scert-box">
+          <div class="scert-title">सातत्यपूर्ण सर्वंकष मूल्यमापन नोंदवही नमुना</div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
+            <span>विद्यार्थ्याचे नाव - <u style="color:#000;">${s.name}</u></span>
+            <span>इयत्ता - <u style="color:#000;">${CLASS_LABELS[cls]}</u></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:8px;">
+            <span>सत्र - <u style="color:#000;">${term===1?'प्रथम सत्र':'द्वितीय सत्र'} (${sc.year})</u></span>
+            <span>तुकडी - <u style="color:#000;">${sc.div}</u> &nbsp;&nbsp; हजेरी क्र. - <u style="color:#000;">${s.roll}</u></span>
+          </div>
+          <table class="scert-table">
+            <thead>
+              <tr>
+                <th colspan="3">तपशील</th>
+                <th colspan="9">(अ) आकारिक मूल्यमापन</th>
+                <th colspan="4">(ब) संकलित मूल्यमापन</th>
+                <th rowspan="2" class="vert-th">अ + ब एकूण</th>
+                <th rowspan="2">श्रेणी</th>
+              </tr>
+              <tr>
+                <th>अ.क्र.</th><th>विषय</th><th>गुण</th>
+                ${AAKARIK_TOOLS.map(t => `<th class="vert-th">${t.label}</th>`).join('')}
+                <th>एकूण</th>
+                <th>तोंडी</th><th>प्रात्य.</th><th>लेखी</th><th>एकूण</th>
+              </tr>
+              <tr>
+                <th></th><th></th><th></th>
+                <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th></th>
+                <th></th><th></th><th></th><th></th><th></th><th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ALL_SUBJECTS.map((sub, idx) => {
+                const isAct = actSubs.includes(sub.id);
+                const isActivitySub = sub.type === 'act';
+                const cfg = isActivitySub ? w.act : w.core;
+                const r = isAct ? calcSubjectTerm(s, cls, term, sub.id) : null;
+                return `
+                  <tr>
+                    <td rowspan="2"><b>${idx+1}</b></td>
+                    <td rowspan="2" style="text-align:left;font-weight:700;">${sub.name}</td>
+                    <td>गुण पैकी</td>
+                    ${AAKARIK_TOOLS.map(t => `<td>${isAct ? (cfg.aakarik[t.id] || '-') : '-'}</td>`).join('')}
+                    <td><b>${isAct ? r.maxA : '-'}</b></td>
+                    ${SANKALIT_TOOLS.map(t => `<td class="${isActivitySub?'scert-shade':''}">${(isAct && !isActivitySub) ? (cfg.sankalit[t.id] || '-') : ''}</td>`).join('')}
+                    <td class="${isActivitySub?'scert-shade':''}"><b>${(isAct && !isActivitySub) ? r.maxS : ''}</b></td>
+                    <td><b>${isAct ? r.maxT : '-'}</b></td>
+                    <td rowspan="2" style="font-weight:800;color:#000;font-size:12px;">${isAct ? r.grade : '-'}</td>
+                  </tr>
+                  <tr style="color:#000;font-weight:700;">
+                    <td style="color:#006680;font-weight:400;">प्राप्त गुण</td>
+                    ${AAKARIK_TOOLS.map(t => `<td>${isAct && cfg.aakarik[t.id] ? (r.raw.a[t.id] ?? 0) : '-'}</td>`).join('')}
+                    <td>${isAct ? r.obtA : '-'}</td>
+                    ${SANKALIT_TOOLS.map(t => `<td class="${isActivitySub?'scert-shade':''}">${(isAct && !isActivitySub && cfg.sankalit[t.id]) ? (r.raw.s[t.id] ?? 0) : ''}</td>`).join('')}
+                    <td class="${isActivitySub?'scert-shade':''}">${(isAct && !isActivitySub) ? r.obtS : ''}</td>
+                    <td>${isAct ? r.obtT : '-'}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+          <div class="sig-row" style="color:#006680;margin-top:24px;">
+            <span>वर्गशिक्षक स्वाक्षरी</span><span>मुख्याध्यापक स्वाक्षरी</span><span>केंद्रप्रमुख स्वाक्षरी</span>
+          </div>
+          <div style="font-size:10px;color:#006680;margin-top:8px;">टीप : केवळ शिक्षकांच्या माहितीसाठी — प्रकल्प दुसऱ्या सत्रात घेण्याचे नियोजन आहे.</div>
+          <div style="text-align:center;font-size:10px;color:#334155;margin-top:4px;">सर्वांगीण विकास - सातत्यपूर्ण सर्वंकष मूल्यमापन (शिक्षक मार्गदर्शिका) : 66</div>
+          <div class="print-credit">${CREDIT_TEXT}</div>
+        </div>
+      </div>`;
+    }
+
+    // REPORT 3: 4-Page Cumulative Record (Pages 98, 99, 100, 101 in SCERT Cyan/Blue)
+    function buildCumulativeHTML(s, cls, orient) {
+      const sc = appData.school;
+      const sum = calcStudentSummary(s, cls);
+      const aadharDigits = (s.aadhar || '').padEnd(12, ' ').slice(0, 12).split('');
+      const actSubs = getActiveSubjects(cls);
+
+      // Page 1 (p.98)
+      const p1 = `<div class="a4-page ${orient}"><div class="scert-box">
+        <div style="text-align:center;color:#0088a9;font-weight:800;font-size:14px;">सहपत्र - 3 नमुना</div>
+        <div class="scert-title" style="font-size:16px;margin-bottom:2px;">संचयी नोंदपत्रक (Cumulative Record)</div>
+        <div style="text-align:center;color:#0088a9;font-weight:700;font-size:13px;margin-bottom:10px;">विद्यार्थ्याची वैयक्तिक व कौटुंबिक माहिती</div>
+        <div style="font-size:12px;line-height:1.9;color:#000;">
+          <div><b style="color:#006680;">विद्यार्थी आधार कार्ड संकेतांक -</b> <span class="aadhar-boxes">${aadharDigits.map(d=>`<span>${d.trim()}</span>`).join('')}</span></div>
+          <div style="display:flex;justify-content:space-between;"><span><b style="color:#006680;">शाळेचे नाव :-</b> ${sc.name}</span><span><b style="color:#006680;">माध्यम :-</b> ${sc.medium}</span></div>
+          <div style="display:flex;justify-content:space-between;"><span><b style="color:#006680;">विद्यार्थ्याचे नाव :-</b> <b>${s.name}</b></span><span><b style="color:#006680;">इयत्ता :-</b> ${CLASS_LABELS[cls]} &nbsp; <b style="color:#006680;">तुकडी :-</b> ${sc.div}</span></div>
+          <div style="display:flex;justify-content:space-between;"><span><b style="color:#006680;">जन्म दिनांक :-</b> ${s.dob || '____ / ____ / ______'}</span><span><b style="color:#006680;">लिंग :-</b> ${s.gender}</span></div>
+          <div style="display:flex;justify-content:space-between;"><span><b style="color:#006680;">शाळा प्रवेश दिनांक व नोंदणी क्र. :-</b> ${s.admDate || '____'} / क्र. ${s.reg || '-'}</span><span><b style="color:#006680;">दूरध्वनी क्र. :-</b> ${s.phone || '-'}</span></div>
+          <div><b style="color:#006680;">वडिलांचे / पालकांचे नाव :-</b> ${s.father || '-'} &nbsp;&nbsp;|&nbsp;&nbsp; <b style="color:#006680;">आईचे नाव :-</b> ${s.mother || '-'}</div>
+          <div><b style="color:#006680;">कायमचा व सध्याचा पत्ता :-</b> ${s.addr || '-'}</div>
+          <div style="display:flex;justify-content:space-between;"><span><b style="color:#006680;">धर्म :-</b> ${s.religion || 'हिंदू'}</span><span><b style="color:#006680;">जात :-</b> ${s.caste || '______'}</span><span><b style="color:#006680;">संवर्ग :-</b> ${s.category || '______'}</span></div>
+          <div><b style="color:#006680;">दुर्बल घटकाचा तपशील :-</b> __________________ &nbsp; <b style="color:#006680;">अपंग असल्यास प्रकार :-</b> ________</div>
+          <div><b style="color:#006680;">पूर्व प्राथमिक शिक्षण केंद्राचे नाव :-</b> अंगणवाडी केंद्र ईळदा</div>
+        </div>
+        <div style="text-align:center;color:#0088a9;font-weight:700;font-size:12.5px;margin:10px 0 4px;">कौटुंबिक माहिती</div>
+        <table class="scert-table">
+          <tr><th>अ.क्र.</th><th>कुटुंबातील सदस्यांची नावे</th><th>वय</th><th>विद्यार्थ्याशी नाते</th><th>शिक्षण</th><th>व्यवसाय</th></tr>
+          <tr><td>1</td><td style="text-align:left;color:#000;">${s.father || ''}</td><td></td><td>वडील</td><td></td><td></td></tr>
+          <tr><td>2</td><td style="text-align:left;color:#000;">${s.mother || ''}</td><td></td><td>आई</td><td></td><td></td></tr>
+          <tr><td>3</td><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+        </table>
+        <div style="text-align:center;color:#0088a9;font-weight:700;font-size:12.5px;margin:10px 0 4px;">यापूर्वीच्या शाळेची माहिती</div>
+        <table class="scert-table">
+          <tr><th rowspan="2">अ.क्र.</th><th rowspan="2">शाळेचे नाव व पत्ता</th><th rowspan="2">प्रवेश नोंदणी क्रमांक</th><th colspan="2">वर्ष</th><th rowspan="2">शाळा सोडल्याचे कारण</th></tr>
+          <tr><th>पासून</th><th>पर्यंत</th></tr>
+          <tr><td>1</td><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>
+        </table>
+        <div style="font-size:11px;color:#006680;margin-top:8px;"><b>विशेष गरज, वंचित-दुर्बल घटकासाठी शासनाने पुरविलेल्या सुविधेचा तपशील :</b> ___________________________</div>
+        <div style="text-align:center;font-size:10px;color:#334155;margin-top:10px;">सर्वांगीण विकास - सातत्यपूर्ण सर्वंकष मूल्यमापन (शिक्षक मार्गदर्शिका) : 98</div>
+        <div class="print-credit">${CREDIT_TEXT}</div>
+      </div></div>`;
+
+      // Page 2 (p.99): 8 classes x 2 terms grade, attendance & health
+      let p2Rows = '';
+      for (let c = 1; c <= 8; c++) {
+        const isCur = c === Number(cls);
+        const grades1 = ALL_SUBJECTS.map(sub => isCur && actSubs.includes(sub.id) ? calcSubjectTerm(s, cls, 1, sub.id).grade : '');
+        const grades2 = ALL_SUBJECTS.map(sub => isCur && actSubs.includes(sub.id) ? calcSubjectTerm(s, cls, 2, sub.id).grade : '');
+        p2Rows += `
+          <tr style="${isCur?'background:#f0fdff;font-weight:700;color:#000;':''}">
+            <td rowspan="2" style="font-size:10px;">वर्ष: ${isCur?sc.year:'....'}<br>इ. ${CLASS_LABELS[c]}</td>
+            <td>सत्र 1</td>
+            ${grades1.map(g=>`<td>${g}</td>`).join('')}
+            <td></td><td>${isCur?Math.round(sum.totalWork/2):''}</td><td>${isCur?Math.round(sum.totalAtt/2):''}</td>
+            <td>${isCur?s.health.w1:''}</td><td>${isCur?s.health.h1:''}</td><td>${isCur?s.health.remark:''}</td>
+          </tr>
+          <tr style="${isCur?'background:#f0fdff;font-weight:700;color:#000;':''}">
+            <td>सत्र 2</td>
+            ${grades2.map(g=>`<td>${g}</td>`).join('')}
+            <td></td><td>${isCur?(sum.totalWork - Math.round(sum.totalWork/2)):''}</td><td>${isCur?(sum.totalAtt - Math.round(sum.totalAtt/2)):''}</td>
+            <td>${isCur?s.health.w2:''}</td><td>${isCur?s.health.h2:''}</td><td>${isCur?s.health.remark:''}</td>
+          </tr>`;
+      }
+      const p2 = `<div class="a4-page ${orient}"><div class="scert-box">
+        <div class="scert-title" style="font-size:15px;">विषयात संपादित केलेली श्रेणी, उपस्थिती व आरोग्य विषयक माहिती</div>
+        <div style="font-size:11px;margin-bottom:6px;color:#000;"><b>विद्यार्थी:</b> ${s.name} | <b>रजि. क्र.:</b> ${s.reg||'-'}</div>
+        <table class="scert-table" style="font-size:9.5px;">
+          <thead>
+            <tr>
+              <th>शै. वर्ष व इयत्ता</th><th>सत्र</th>
+              <th>प्रथम भाषा</th><th>द्वितीय भाषा</th><th>तृतीय भाषा</th><th>गणित</th><th>परिसर अ./वि.</th><th>सा. शास्त्रे</th><th>कला</th><th>कार्यानुभव</th><th>शा. शिक्षण</th><th>इतर</th>
+              <th>एकूण कार्यदिन</th><th>उपस्थिती दिन</th><th>वजन (kg)</th><th>उंची (cm)</th><th>वैद्यकीय अभिप्राय</th>
+            </tr>
+          </thead>
+          <tbody>${p2Rows}</tbody>
+        </table>
+        <div style="text-align:center;font-size:10px;color:#334155;margin-top:8px;">सर्वांगीण विकास - सातत्यपूर्ण सर्वंकष मूल्यमापन (शिक्षक मार्गदर्शिका) : 99</div>
+        <div class="print-credit">${CREDIT_TEXT}</div>
+      </div></div>`;
+
+      // Page 3 (p.100): Varnanatmak Nondi (Vishesh Pragati & Sudharana)
+      let p3Rows = '';
+      for (let c = 1; c <= 8; c++) {
+        const isCur = c === Number(cls);
+        p3Rows += `
+          <tr style="${isCur?'background:#f0fdff;color:#000;font-weight:600;':''}">
+            <td rowspan="2">इयत्ता ${CLASS_LABELS[c]}</td><td>सत्र-1</td>
+            <td style="text-align:left;">${isCur ? s.nondi.vp1 : '&nbsp;'}</td>
+            <td style="text-align:left;">${isCur ? s.nondi.sa1 : '&nbsp;'}</td>
+          </tr>
+          <tr style="${isCur?'background:#f0fdff;color:#000;font-weight:600;':''}">
+            <td>सत्र-2</td>
+            <td style="text-align:left;">${isCur ? s.nondi.vp2 : '&nbsp;'}</td>
+            <td style="text-align:left;">${isCur ? s.nondi.sa2 : '&nbsp;'}</td>
+          </tr>`;
+      }
+      const p3 = `<div class="a4-page ${orient}"><div class="scert-box">
+        <div class="scert-title" style="font-size:16px;">वर्णनात्मक नोंदीचा तपशील</div>
+        <div style="font-size:11px;margin-bottom:6px;color:#000;"><b>विद्यार्थी:</b> ${s.name} | <b>इयत्ता:</b> ${CLASS_LABELS[cls]}</div>
+        <table class="scert-table" style="font-size:11px;">
+          <thead><tr><th colspan="2" style="width:18%;">इयत्ता</th><th style="width:41%;">विशेष प्रगती</th><th style="width:41%;">सुधारणा आवश्यक</th></tr></thead>
+          <tbody>${p3Rows}</tbody>
+        </table>
+        <div style="text-align:center;font-size:10px;color:#334155;margin-top:8px;">सर्वांगीण विकास - सातत्यपूर्ण सर्वंकष मूल्यमापन (शिक्षक मार्गदर्शिका) : 100</div>
+        <div class="print-credit">${CREDIT_TEXT}</div>
+      </div></div>`;
+
+      // Page 4 (p.101): Varnanatmak Nondi (Aavad/Chhand, Vyaktimatva Gunvishesh & Signatures)
+      let p4Rows = '';
+      for (let c = 1; c <= 8; c++) {
+        const isCur = c === Number(cls);
+        p4Rows += `
+          <tr style="${isCur?'background:#f0fdff;color:#000;font-weight:600;':''}">
+            <td rowspan="2">इयत्ता ${CLASS_LABELS[c]}</td><td>सत्र-1</td>
+            <td style="text-align:left;">${isCur ? s.nondi.ac1 : '&nbsp;'}</td>
+            <td style="text-align:left;">${isCur ? (s.nondi.pers1 || '-') : '&nbsp;'}</td>
+            <td rowspan="2" style="font-size:9.5px;">${isCur ? sc.teacher : ''}</td>
+            <td rowspan="2" style="font-size:9.5px;">${isCur ? sc.hm : ''}</td>
+          </tr>
+          <tr style="${isCur?'background:#f0fdff;color:#000;font-weight:600;':''}">
+            <td>सत्र-2</td>
+            <td style="text-align:left;">${isCur ? s.nondi.ac2 : '&nbsp;'}</td>
+            <td style="text-align:left;">${isCur ? (s.nondi.pers2 || '-') : '&nbsp;'}</td>
+          </tr>`;
+      }
+      const p4 = `<div class="a4-page ${orient}"><div class="scert-box">
+        <div class="scert-title" style="font-size:16px;">वर्णनात्मक नोंदीचा तपशील</div>
+        <div style="font-size:11px;margin-bottom:6px;color:#000;"><b>विद्यार्थी:</b> ${s.name} | <b>इयत्ता:</b> ${CLASS_LABELS[cls]}</div>
+        <table class="scert-table" style="font-size:10.5px;">
+          <thead>
+            <tr>
+              <th colspan="2" style="width:15%;">इयत्ता</th>
+              <th style="width:23%;">आवड/छंद</th>
+              <th style="width:32%;">व्यक्तिमत्त्व गुणविशेष (अभिवृत्ती, कल, मूल्ये, स्वभाव गुण-विशेष इ.)</th>
+              <th style="width:15%;">वर्गशिक्षकाची स्वाक्षरी व नाव</th>
+              <th style="width:15%;">मुख्याध्यापक स्वाक्षरी व शिक्का</th>
+            </tr>
+          </thead>
+          <tbody>${p4Rows}</tbody>
+        </table>
+        <div style="text-align:center;font-size:10px;color:#334155;margin-top:8px;">सर्वांगीण विकास - सातत्यपूर्ण सर्वंकष मूल्यमापन (शिक्षक मार्गदर्शिका) : 101</div>
+        <div class="print-credit">${CREDIT_TEXT}</div>
+      </div></div>`;
+
+      return p1 + p2 + p3 + p4;
+    }
+
+    // REPORT 4: Annual CCE Form (प्रथम सत्र व द्वितीय सत्र 100 पैकी)
+    function buildAnnualFormHTML(stus, cls, orient) {
+      const sc = appData.school;
+      const actSubs = getActiveSubjects(cls);
+      const makeTermTable = (term) => `
+        <div class="a4-page ${orient}">
+          <div style="text-align:center;font-weight:800;font-size:15px;">सातत्यपूर्ण सर्वंकष मूल्यमापनाचे वार्षिक प्रपत्र — ${term===1?'प्रथम सत्र 100 पैकी':'द्वितीय सत्र 100 पैकी'}</div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;margin:4px 0 8px;">
+            <span><b>शाळा:</b> ${sc.name}</span><span><b>इयत्ता:</b> ${CLASS_LABELS[cls]} (${sc.year})</span><span><b>वर्गशिक्षक:</b> ${sc.teacher}</span>
+          </div>
+          <table class="reg-table" style="font-size:9.5px;">
+            <thead>
+              <tr>
+                <th rowspan="2">अ.क्र.</th><th rowspan="2">विद्यार्थ्याचे नाव</th>
+                ${ALL_SUBJECTS.map(sub => `<th colspan="2">${sub.short}</th>`).join('')}
+                <th colspan="2">एकंदर</th>
+              </tr>
+              <tr>${ALL_SUBJECTS.map(()=>`<th>गुण</th><th>श्रेणी</th>`).join('')}<th>%</th><th>श्रेणी</th></tr>
+            </thead>
+            <tbody>
+              ${stus.map(s => {
+                const sum = calcStudentSummary(s, cls);
+                return `<tr>
+                  <td>${s.roll}</td><td class="left"><b>${s.name}</b></td>
+                  ${ALL_SUBJECTS.map(sub => {
+                    if (!actSubs.includes(sub.id)) return `<td>-</td><td>-</td>`;
+                    const r = calcSubjectTerm(s, cls, term, sub.id);
+                    return `<td>${r.obtT}</td><td>${r.grade}</td>`;
+                  }).join('')}
+                  <td><b>${term===1?sum.t1Pct:sum.t2Pct}%</b></td><td><b>${term===1?sum.t1Grade:sum.t2Grade}</b></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+          <div class="sig-row"><span>वर्गशिक्षक स्वाक्षरी</span><span>मुख्याध्यापक स्वाक्षरी</span><span>केंद्रप्रमुख स्वाक्षरी</span></div>
+          <div class="print-credit">${CREDIT_TEXT}</div>
+        </div>`;
+      return makeTermTable(1) + makeTermTable(2);
+    }
+
+    // REPORT 5: Result Sheet Aarakhada (200 पैकी + Subject Grade Summary)
+    function buildAarakhadaHTML(stus, cls, orient) {
+      const sc = appData.school;
+      const actSubs = getActiveSubjects(cls);
+      const grades = ['अ-1','अ-2','ब-1','ब-2','क-1','क-2','ड'];
+      let summaryRows = '';
+      actSubs.forEach((sid, idx) => {
+        const sub = ALL_SUBJECTS.find(x=>x.id===sid);
+        summaryRows += `<tr><td>${idx+1}</td><td class="left"><b>${sub.short}</b></td>`;
+        grades.forEach(g => {
+          const b = stus.filter(s => s.gender==='मुलगा' && getGradeMR(Math.round((calcSubjectTerm(s,cls,1,sid).pct + calcSubjectTerm(s,cls,2,sid).pct)/2)) === g).length;
+          const gl = stus.filter(s => s.gender==='मुलगी' && getGradeMR(Math.round((calcSubjectTerm(s,cls,1,sid).pct + calcSubjectTerm(s,cls,2,sid).pct)/2)) === g).length;
+          summaryRows += `<td>${b||'-'}</td><td>${gl||'-'}</td><td><b>${(b+gl)||'-'}</b></td>`;
+        });
+        summaryRows += `</tr>`;
+      });
+
+      return `<div class="a4-page ${orient}">
+        <div style="text-align:center;font-weight:800;font-size:15px;">निकाल पत्रक आराखडा (प्रथम + द्वितीय सत्र एकूण गुण 200 पैकी)</div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;margin:4px 0 8px;">
+          <span><b>शाळा:</b> ${sc.name}</span><span><b>इयत्ता:</b> ${CLASS_LABELS[cls]} (${sc.year})</span><span><b>वर्गशिक्षक:</b> ${sc.teacher}</span>
+        </div>
+        <table class="reg-table" style="font-size:9.5px;">
+          <thead>
+            <tr>
+              <th>क्र.</th><th>रजि.</th><th>विद्यार्थ्याचे पूर्ण नाव</th><th>उप. दिवस</th>
+              ${actSubs.map(sid => `<th>${ALL_SUBJECTS.find(x=>x.id===sid).short}<br>(200)</th>`).join('')}
+              <th>एकूण गुण</th><th>टक्केवारी</th><th>श्रेणी</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${stus.map(s => {
+              const sum = calcStudentSummary(s, cls);
+              return `<tr>
+                <td>${s.roll}</td><td>${s.reg||'-'}</td><td class="left"><b>${s.name}</b></td><td>${sum.totalAtt}</td>
+                ${actSubs.map(sid => {
+                  const r1 = calcSubjectTerm(s, cls, 1, sid);
+                  const r2 = calcSubjectTerm(s, cls, 2, sid);
+                  return `<td>${r1.obtT + r2.obtT}</td>`;
+                }).join('')}
+                <td><b>${sum.annObt} / ${sum.annMax}</b></td><td><b>${sum.annPct}%</b></td><td><b>${sum.annGrade}</b></td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+
+        <h4 style="margin:10px 0 4px;font-size:11.5px;">विषयनिहाय वार्षिक श्रेणी गोषवारा (B = मुले, G = मुली, T = एकूण)</h4>
+        <table class="reg-table" style="font-size:9px;">
+          <thead>
+            <tr><th rowspan="2">क्र.</th><th rowspan="2">विषय</th>${grades.map(g=>`<th colspan="3">${g}</th>`).join('')}</tr>
+            <tr>${grades.map(()=>`<th>B</th><th>G</th><th>T</th>`).join('')}</tr>
+          </thead>
+          <tbody>${summaryRows}</tbody>
+        </table>
+        <div class="sig-row"><span>वर्गशिक्षक स्वाक्षरी</span><span>मुख्याध्यापक स्वाक्षरी</span></div>
+        <div class="print-credit">${CREDIT_TEXT}</div>
+      </div>`;
+    }
+
+    // REPORT 6: Marathi Subject-wise Grade Distribution (प्रथम व द्वितीय सत्र)
+    function buildShreniMarathiHTML(stus, cls, orient) {
+      const sc = appData.school;
+      const actSubs = getActiveSubjects(cls);
+      const bands = [
+        ['0-20','इ-2'],['21-32','इ-1'],['33-40','ड'],['41-50','क-2'],
+        ['51-60','क-1'],['61-70','ब-2'],['71-80','ब-1'],['81-90','अ-2'],['91-100','अ-1']
+      ];
+      const renderBlock = (term) => `
+        <h4 style="text-align:center;margin:8px 0 4px;font-size:13px;">वार्षिक संपादणूकीचा वर्गस्तरावरील विषयवार श्रेणी दर्शक तक्ता — ${term===1?'प्रथम सत्र':'द्वितीय सत्र'} (${sc.year})</h4>
+        <table class="reg-table" style="font-size:10px;">
+          <thead>
+            <tr>
+              <th rowspan="2">परीक्षा प्रकार</th><th rowspan="2">पटावर विद्यार्थी</th><th rowspan="2">हजर विद्यार्थी</th><th rowspan="2">विषय</th>
+              <th colspan="9">विद्यार्थ्यांची श्रेणी निहाय वर्गवारी</th>
+            </tr>
+            <tr>${bands.map(b=>`<th>${b[0]}<br>${b[1]}</th>`).join('')}</tr>
+          </thead>
+          <tbody>
+            ${ALL_SUBJECTS.map((sub, idx) => {
+              const isAct = actSubs.includes(sub.id);
+              return `<tr>
+                ${idx===0 ? `<td rowspan="${ALL_SUBJECTS.length}"><b>${term===1?'प्रथम सत्र परीक्षा':'द्वितीय सत्र परीक्षा'}</b></td><td rowspan="${ALL_SUBJECTS.length}"><b>${stus.length}</b></td><td rowspan="${ALL_SUBJECTS.length}"><b>${stus.length}</b></td>` : ''}
+                <td class="left"><b>${sub.short}</b></td>
+                ${bands.map(b => {
+                  if (!isAct) return `<td>-</td>`;
+                  const cnt = stus.filter(s => calcSubjectTerm(s, cls, term, sub.id).grade === b[1]).length;
+                  return `<td>${cnt || '-'}</td>`;
+                }).join('')}
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
+      return `<div class="a4-page ${orient}">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;">
+          <span><b>शाळा:</b> ${sc.name}</span><span><b>इयत्ता:</b> ${CLASS_LABELS[cls]}</span>
+        </div>
+        ${renderBlock(1)}
+        <div class="sig-row" style="margin:12px 0;"><span>शिक्षकाची स्वाक्षरी</span><span>परीक्षा प्रमुख</span><span>केंद्रप्रमुख</span><span>मुख्याध्यापक</span></div>
+        ${renderBlock(2)}
+        <div class="sig-row" style="margin:12px 0;"><span>शिक्षकाची स्वाक्षरी</span><span>परीक्षा प्रमुख</span><span>केंद्रप्रमुख</span><span>मुख्याध्यापक</span></div>
+        <div class="print-credit">${CREDIT_TEXT}</div>
+      </div>`;
+    }
+
+    // REPORT 7: English Subject Wise Grades Table (First, Second, Overall)
+    function buildShreniEnglishHTML(stus, cls, orient) {
+      const sc = appData.school;
+      const actSubs = getActiveSubjects(cls);
+      const bands = [
+        [1,'91-100','A1'],[2,'81-90','A2'],[3,'71-80','B1'],[4,'61-70','B2'],
+        [5,'51-60','C1'],[6,'41-50','C2'],[7,'33-40','D'],[8,'21-32','E1'],[9,'0-20','E2']
+      ];
+      const makeTbl = (title, mode) => `
+        <h4 style="text-align:center;margin:6px 0 3px;font-size:11.5px;">${title} (${sc.year}) — Class ${CLASS_LABELS[cls]}</h4>
+        <table class="reg-table" style="font-size:8.8px;">
+          <thead>
+            <tr><th rowspan="2">Sr.</th><th rowspan="2">Range</th><th rowspan="2">Grade</th>${ALL_SUBJECTS.map(s=>`<th colspan="2">${s.eng}</th>`).join('')}</tr>
+            <tr>${ALL_SUBJECTS.map(()=>`<th>B</th><th>G</th>`).join('')}</tr>
+          </thead>
+          <tbody>
+            ${bands.map(b => `<tr>
+              <td>${b[0]}</td><td>${b[1]}</td><td><b>${b[2]}</b></td>
+              ${ALL_SUBJECTS.map(sub => {
+                if (!actSubs.includes(sub.id)) return `<td>-</td><td>-</td>`;
+                const getG = (s) => {
+                  if (mode === 1) return calcSubjectTerm(s, cls, 1, sub.id).gradeEN;
+                  if (mode === 2) return calcSubjectTerm(s, cls, 2, sub.id).gradeEN;
+                  const avg = Math.round((calcSubjectTerm(s, cls, 1, sub.id).pct + calcSubjectTerm(s, cls, 2, sub.id).pct)/2);
+                  return getGradeEN(avg);
+                };
+                const bc = stus.filter(s => s.gender==='मुलगा' && getG(s)===b[2]).length;
+                const gc = stus.filter(s => s.gender==='मुलगी' && getG(s)===b[2]).length;
+                return `<td>${bc||''}</td><td>${gc||''}</td>`;
+              }).join('')}
+            </tr>`).join('')}
+          </tbody>
+        </table>`;
+      return `<div class="a4-page ${orient}">
+        <div style="text-align:center;font-weight:800;font-size:13.5px;">SUBJECT WISE NUMBER OF STUDENTS IN RESPECT OF GRADES</div>
+        ${makeTbl('FIRST SEMESTER EXAM', 1)}
+        ${makeTbl('SECOND SEMESTER EXAM', 2)}
+        ${makeTbl('OVER-ALL RESULT', 3)}
+        <div class="print-credit">${CREDIT_TEXT}</div>
+      </div>`;
+    }
+
+    // REPORT 8: Pragat Shaikshanik Maharashtra
+    function buildPragatHTML(stus, cls, term, orient) {
+      const sc = appData.school;
+      const rows = stus.map(s => {
+        const m = calcSubjectTerm(s, cls, term, 'marathi');
+        const g = calcSubjectTerm(s, cls, term, 'maths');
+        const pm = getPragatGrade(m.maxS ? Math.round((m.obtS/m.maxS)*100) : m.pct);
+        const pg = getPragatGrade(g.maxS ? Math.round((g.obtS/g.maxS)*100) : g.pct);
+        return { s, m, g, pm, pg, mp: m.maxS ? Math.round((m.obtS/m.maxS)*100) : m.pct, gp: g.maxS ? Math.round((g.obtS/g.maxS)*100) : g.pct };
+      });
+      const pGrades = ['अ','ब','क','ड'];
+      return `<div class="a4-page ${orient}">
+        <div style="text-align:center;font-weight:800;font-size:15px;">प्रगत शैक्षणिक महाराष्ट्र — ${term===1?'प्रथम सत्र':'द्वितीय सत्र'} (${sc.year})</div>
+        <div style="text-align:center;font-size:12px;margin-bottom:8px;">${sc.name} | इयत्ता ${CLASS_LABELS[cls]}</div>
+        <table class="reg-table" style="font-size:11px;">
+          <thead>
+            <tr><th rowspan="2">क्र.</th><th rowspan="2">विद्यार्थ्याचे नाव</th><th colspan="4">भाषा (संकलित)</th><th colspan="4">गणित (संकलित)</th></tr>
+            <tr><th>गुण</th><th>टक्के</th><th>श्रेणी</th><th>स्थिती</th><th>गुण</th><th>टक्के</th><th>श्रेणी</th><th>स्थिती</th></tr>
+          </thead>
+          <tbody>
+            ${rows.map(r => `<tr>
+              <td>${r.s.roll}</td><td class="left"><b>${r.s.name}</b></td>
+              <td>${r.m.obtS}/${r.m.maxS}</td><td>${r.mp}%</td><td><b>${r.pm.g}</b></td>
+              <td style="color:${r.pm.status==='प्रगत'?'#059669':'#dc2626'};font-weight:700;">${r.pm.status}</td>
+              <td>${r.g.obtS}/${r.g.maxS}</td><td>${r.gp}%</td><td><b>${r.pg.g}</b></td>
+              <td style="color:${r.pg.status==='प्रगत'?'#059669':'#dc2626'};font-weight:700;">${r.pg.status}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        <h4 style="margin:12px 0 4px;font-size:12px;">श्रेणीनुसार विभागणी गोषवारा</h4>
+        <table class="reg-table" style="font-size:11px;">
+          <thead><tr><th>श्रेणी</th><th>भाषा (मुले)</th><th>भाषा (मुली)</th><th>भाषा एकूण</th><th>गणित (मुले)</th><th>गणित (मुली)</th><th>गणित एकूण</th></tr></thead>
+          <tbody>
+            ${pGrades.map(gr => {
+              const mb = rows.filter(r=>r.s.gender==='मुलगा' && r.pm.g===gr).length;
+              const mg = rows.filter(r=>r.s.gender==='मुलगी' && r.pm.g===gr).length;
+              const gb = rows.filter(r=>r.s.gender==='मुलगा' && r.pg.g===gr).length;
+              const gg = rows.filter(r=>r.s.gender==='मुलगी' && r.pg.g===gr).length;
+              return `<tr><td><b>${gr}</b></td><td>${mb}</td><td>${mg}</td><td><b>${mb+mg}</b></td><td>${gb}</td><td>${gg}</td><td><b>${gb+gg}</b></td></tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+        <div class="sig-row"><span>वर्गशिक्षक स्वाक्षरी</span><span>मुख्याध्यापक स्वाक्षरी</span></div>
+        <div class="print-credit">${CREDIT_TEXT}</div>
+      </div>`;
+    }
+
+    function doPrint() { window.print(); }
+
+    function doDownloadPDF() {
+      const el = document.getElementById('printArea');
+      const orient = document.getElementById('repOrient').value;
+      const type = document.getElementById('repType').value;
+      if (typeof html2pdf === 'undefined') {
+        alert('ऑफलाईन मोडमध्ये PDF तयार करण्यासाठी प्रिंट डायलॉग उघडत आहे — कृपया "Save as PDF" निवडा.');
+        window.print();
+        return;
+      }
+      const opt = {
+        margin: 4,
+        filename: `DigitalSmartCCEResult_${type}_Std${appData.currentClass}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: orient }
+      };
+      html2pdf().set(opt).from(el).save();
+    }
+
+    // ==================== 5. SETTINGS & BACKUP ====================
+    function loadSchoolSettingsUI() {
+      const s = appData.school;
+      document.getElementById('setSchool').value = s.name;
+      document.getElementById('setPlace').value = s.place;
+      document.getElementById('setYear').value = s.year;
+      document.getElementById('setDiv').value = s.div;
+      document.getElementById('setTeacher').value = s.teacher;
+      document.getElementById('setHM').value = s.hm;
+      document.getElementById('setMedium').value = s.medium;
+      document.getElementById('setVac').value = s.vac;
+      document.getElementById('setReopen').value = s.reopen;
+    }
+    function saveSchoolSettings() {
+      appData.school = {
+        name: document.getElementById('setSchool').value.trim(),
+        place: document.getElementById('setPlace').value.trim(),
+        year: document.getElementById('setYear').value.trim(),
+        div: document.getElementById('setDiv').value.trim(),
+        teacher: document.getElementById('setTeacher').value.trim(),
+        hm: document.getElementById('setHM').value.trim(),
+        medium: document.getElementById('setMedium').value.trim(),
+        vac: document.getElementById('setVac').value.trim(),
+        reopen: document.getElementById('setReopen').value.trim()
+      };
+      saveData(); refreshAllLabels();
+      alert('शाळेची माहिती यशस्वीरित्या जतन झाली!');
+    }
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `DigitalSmartCCEResult_Backup_${appData.school.year}.json`;
+      a.click();
+    }
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && parsed.classes) {
+            appData = parsed; saveData(); refreshAllLabels(); renderHome();
+            alert('बॅकअप यशस्वीरित्या रिस्टोअर झाला!');
+          } else alert('चुकीची JSON फाईल!');
+        } catch (err) { alert('फाईल वाचताना त्रुटी आली!'); }
+      };
+      reader.readAsText(file);
+    }
+    function resetAllData() {
+      if (!confirm('सर्व डेटा मूळ स्थितीवर रिसेट करायचा का?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      appData = buildInitialData(); saveData(); refreshAllLabels(); renderHome();
+      alert('मूळ डेटा रिसेट झाला!');
+    }
+
+    // ==================== PWA INSTALL & SERVICE WORKER ====================
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBtn').classList.add('show');
+    });
+    async function installPWA() {
+      if (!deferredPrompt) {
+        alert('ब्राउझरच्या मेनू (⋮) मधून "Add to Home screen" किंवा "Install App" निवडा.');
+        return;
+      }
+      deferredPrompt.prompt();
+      const res = await deferredPrompt.userChoice;
+      if (res.outcome === 'accepted') document.getElementById('installBtn').classList.remove('show');
+      deferredPrompt = null;
+    }
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Init
+    loadData();
+    refreshAllLabels();
+    renderHome();
+  </script>
+</body>
+</html>

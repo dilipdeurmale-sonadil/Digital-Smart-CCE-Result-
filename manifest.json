@@ -1,0 +1,26 @@
+{
+  "name": "Digital Smart CCE Result (इयत्ता 1ली ते 8वी)",
+  "short_name": "Digital Smart CCE",
+  "description": "महाराष्ट्र शासन SCERT नियमानुसार इयत्ता 1ली ते 8वी साठी संपूर्ण Digital Smart CCE Result, 4-पानी संचयी नोंदवही, मूल्यमापन नोंदवही व प्रगती पत्रक PWA अँप.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0f6fa",
+  "theme_color": "#0f4c81",
+  "lang": "mr",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
